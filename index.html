@@ -404,7 +404,6 @@
     <div class="sec-label"><div><div class="label">Contact</div><h2>Let's <em>connect</em></h2></div></div>
     <div>
       <p class="intro">Open to conversations about ERP, AI automation and digital transformation. The quickest way to reach me is email or LinkedIn.</p>
-      <div class="run" id="ach-board" hidden></div>
       <div class="links">
         <div class="link-card">
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
@@ -474,7 +473,7 @@
     </div>
     <span>© 2026 Ng Shun Yi</span>
     <span class="m">Singapore · UTC+8 · Product names and logos are trademarks of their owners</span>
-    <p class="privacy"><b>Privacy:</b> this site sets no cookies and runs no analytics or tracking. Fonts load from Google Fonts, and the host, Vercel, keeps standard server logs. The Surat interest form is run by Tally and only loads when you open it: what you enter there is stored with Tally and only used to contact you about Surat. If you email me, I only use your address to reply. The game achievements are kept only in this browser tab and are cleared when you close it.</p>
+    <p class="privacy"><b>Privacy:</b> this site sets no cookies and runs no analytics or tracking. Fonts load from Google Fonts, and the host, Vercel, keeps standard server logs. The Surat interest form is run by Tally and only loads when you open it: what you enter there is stored with Tally and only used to contact you about Surat. If you email me, I only use your address to reply.</p>
   </footer>
 </div>
 
@@ -503,7 +502,6 @@
   var unveiled=false;
   function unveil(){
     if(unveiled) return; unveiled=true;
-    dispatchEvent(new CustomEvent('achieve',{detail:'trophy'}));
     if(reduce) return;
     var pa=document.getElementById('panel-awards');
     [].forEach.call(pa.querySelectorAll('.award-card'),function(c,i){ c.style.setProperty('--i',i); });
@@ -536,7 +534,6 @@
   function pick(k){
     kits.forEach(function(x){ var on=x===k; x.classList.toggle('is-on',on); x.setAttribute('aria-pressed',on); });
     [].forEach.call(k.querySelectorAll('.tool'),function(t,i){ t.style.setProperty('--i',i); });
-    dispatchEvent(new CustomEvent('achieve',{detail:'loadout'}));
   }
   kits.forEach(function(k){
     k.addEventListener('click',function(){pick(k)});
@@ -601,7 +598,6 @@ if(!(navigator.connection&&navigator.connection.saveData)){
   'requestIdleCallback' in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300);
 }
 </script>
-<script src="assets/achievements.js" defer></script>
 <script src="assets/contact.js" defer></script>
 <script src="assets/dino.js" defer></script>
 </body>

@@ -35,8 +35,7 @@ python3 -m http.server 8000
 - Each hero shows a small 3D scene (`assets/scene3d.js`, Three.js r187 vendored in `assets/vendor/three`,
   MIT): a desk on the home page, a product podium on the products page. Each object links to a section. It loads after the page is idle; without WebGL, or with Save-Data on,
   the hero keeps its CSS shapes.
-- Game layer: cards tilt toward the mouse, experience checkpoints turn into diamonds, skill slots flip in,
-  and `assets/achievements.js` shows achievement toasts (kept in sessionStorage for the visit only).
+- Game layer: cards tilt toward the mouse, experience checkpoints turn into diamonds, skill slots flip in.
 - Products page: product cards flip to their details, and the agent workflow panel can be played
   (Run, then Approve or Reject at each gate).
 - Animations respect the visitor's "reduce motion" setting.

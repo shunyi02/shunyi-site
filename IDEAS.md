@@ -1,7 +1,7 @@
 # Ideas backlog
 
 Things to add to the site later, ordered by priority. Builds on the 3D scenes (`assets/scene3d.js`) and the
-game layer (tilt cards, quest-log timeline, skill slots, `assets/achievements.js`).
+game layer (tilt cards, quest-log timeline, skill slots).
 
 ## Worth doing next
 
@@ -15,8 +15,8 @@ game layer (tilt cards, quest-log timeline, skill slots, `assets/achievements.js
 
 ## More game feel
 
-4. **Hidden extras.** The Konami code (↑↑↓↓←→←→BA) makes the dino jump or the desk spin, as a hidden eighth
-   achievement.
+4. **Hidden extras.** The Konami code (↑↑↓↓←→←→BA) makes the dino jump or the desk
+   spin.
 5. **A playable dino.** Press Space while the footer is on screen and the dino jumps over cactuses, like
    Chrome's offline game, with a score.
 6. **Section titles with a game feel.** For example, Projects becomes "Selected work" with a level number.

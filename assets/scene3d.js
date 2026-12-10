@@ -235,7 +235,6 @@ canvas.addEventListener('pointerleave', () => setHover(null));
 canvas.addEventListener('click', e => {
   const it = pick(e);
   if (!it) return;
-  dispatchEvent(new CustomEvent('achieve', { detail: 'explorer' }));
   document.querySelector(it.href).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 });
 
