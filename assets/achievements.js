@@ -16,10 +16,32 @@
   box.className='ach'; box.setAttribute('role','status'); box.setAttribute('aria-live','polite'); box.hidden=true;
   document.body.appendChild(box);
 
+  /* the results panel in the contact section: every achievement, unlocked ones lime, the rest locked */
+  var board=document.getElementById('ach-board');
+  function render(){
+    if(!board) return;
+    board.innerHTML='';
+    var head=document.createElement('div'); head.className='run-head';
+    var title=document.createElement('b'); title.textContent='Your run';
+    var tally=document.createElement('span'); tally.textContent=n+'/'+total+' achievements found';
+    head.append(title,tally);
+    var ul=document.createElement('ul');
+    Object.keys(LIST).forEach(function(id){
+      var on=!!got[id], li=document.createElement('li'); li.className=on?'on':'';
+      var ic=document.createElement('span'); ic.className='run-i'; ic.setAttribute('aria-hidden','true'); ic.textContent=on?'✓':'?';
+      var vh=document.createElement('span'); vh.className='vh'; vh.textContent=on?'Unlocked: ':'Locked: ';
+      li.append(ic,vh,document.createTextNode(LIST[id][0])); li.title=LIST[id][1];
+      ul.appendChild(li);
+    });
+    board.append(head,ul); board.hidden=false;
+  }
+  render();
+
   function unlock(id){
     if(!LIST[id]||got[id]) return;
     got[id]=1; n++;
     try{ sessionStorage.setItem('ach',JSON.stringify(got)); }catch(e){}
+    render();
     box.innerHTML='';
     var count=document.createElement('span'); count.className='ach-n'; count.textContent=n+'/'+total;
     var body=document.createElement('span'); body.className='ach-b';

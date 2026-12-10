@@ -576,3 +576,28 @@ footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% -
   .spec .row:nth-child(2){--i:1}.spec .row:nth-child(3){--i:2}.spec .row:nth-child(4){--i:3}.spec .row:nth-child(5){--i:4}.spec .row:nth-child(6){--i:5}
 }
 @media (prefers-reduced-motion:reduce){.spec .row,.spec .s-ico,.spec dd.equip .item{transition:none}.spec .row:hover,.spec .row:hover .s-ico,.spec dd.equip .item:hover{transform:none}}
+
+/* contact as the end screen: a results panel of every achievement (filled by assets/achievements.js) */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.run{--bg:var(--coal);--ink:var(--paper);--line:var(--paper);margin-top:28px;padding:16px 18px;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:4px 4px 0 var(--blue)}
+.run-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.run-head b{font-family:var(--f-display);font-size:17px}
+.run-head span{font-family:var(--f-mono);font-size:12px}
+.run ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.run li{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;border:1.5px dashed var(--line);font-size:13.5px;font-weight:600}
+.run li.on{border-style:solid;border-color:var(--lime);background:var(--lime);color:var(--coal)}
+.run-i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;border:1.5px solid currentColor}
+.run li.on .run-i{background:var(--coal);color:var(--lime);border-color:var(--coal)}
+.contact .links{margin-top:16px}
+
+/* the "+1" reward that floats up from the email buttons */
+.lc-actions{position:relative}
+.plus{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-100%);font-family:var(--f-mono);font-size:12px;font-weight:500;
+  padding:2px 8px;border-radius:999px;background:var(--lime);color:var(--coal);border:1.5px solid var(--coal);white-space:nowrap;animation:plus .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes plus{0%{opacity:0;margin-top:4px}20%{opacity:1}100%{opacity:0;margin-top:-28px}}
+
+/* the contact cards as doors to pick: on hover the icon tile turns lime and bounces, the arrow reaches further */
+@keyframes ico-bounce{40%{transform:translateY(-6px) rotate(-6deg)}70%{transform:translateY(1px)}}
+.link-card:hover .ico{background:var(--lime);color:var(--coal);animation:ico-bounce .5s cubic-bezier(.2,.8,.2,1)}
+.link-card.go:hover .arr{transform:translate(5px,-5px)}
+@media (prefers-reduced-motion:reduce){.link-card:hover .ico{animation:none}.link-card.go:hover .arr{transform:none}}
