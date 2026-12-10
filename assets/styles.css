@@ -344,7 +344,7 @@ footer .m{font-family:var(--f-mono);font-size:12.5px}
 .see-all{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;text-decoration:none}
 .see-all svg{width:16px;height:16px;transition:transform .25s}
 .see-all:hover svg{transform:translateX(3px)}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .pmini.span2{grid-column:span 2}
 .pmini{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:16px;background:var(--card);color:var(--ink);border:2px solid var(--line);
   text-decoration:none;transition:transform .25s ease,box-shadow .25s ease;min-width:0}
@@ -476,9 +476,14 @@ footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% -
 .ccard:hover .cc-front{box-shadow:var(--pop)}
 .cc-front:focus-visible,.cc-back .mini:focus-visible{outline:2px solid var(--coal);outline-offset:3px}
 /* the foil: a lime stripe that sweeps across the front on hover */
-.cc-front::after{content:"";position:absolute;z-index:0;top:-20%;bottom:-20%;left:-40%;width:22%;background:var(--lime);transform:skewX(-18deg) translateX(0);transition:transform .7s cubic-bezier(.3,.8,.2,1)}
-.ccard:hover .cc-front::after{transform:skewX(-18deg) translateX(780%)}
-.cc-front > *{position:relative;z-index:1}
+.cc-front::after,.pmini::after{content:"";position:absolute;z-index:0;top:-20%;bottom:-20%;left:-40%;width:22%;background:var(--lime);transform:skewX(-18deg) translateX(0);transition:transform .7s cubic-bezier(.3,.8,.2,1)}
+.ccard:hover .cc-front::after,.pmini:hover::after{transform:skewX(-18deg) translateX(780%)}
+.cc-front > *,.pmini > *{position:relative;z-index:1}
+/* the home page product cards share the card look: an icon panel and the foil */
+.pmini{position:relative;overflow:hidden}
+.pmini .cc-art{height:84px}
+.pmini .cc-art svg{width:40px;height:40px}
+.pmini.dark .cc-art{background:var(--lime);color:var(--coal)}
 .cc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cc-art{display:grid;place-items:center;height:118px;border-radius:10px;border:2px solid var(--coal);background:var(--blue);color:var(--paper)}
 .cc-art svg{width:52px;height:52px}
@@ -492,7 +497,7 @@ footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% -
 .cc-back p{font-size:15px}
 .cc-back .pc-foot{margin-top:auto}
 .cc-backbtn{align-self:flex-start}
-@media (prefers-reduced-motion:reduce){.ccard,.cc-inner,.cc-front,.cc-front::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.ccard,.cc-inner,.cc-front,.cc-front::after,.pmini::after{transition:none}}
 
 /* products page: the agent run the visitor plays. Queued rows are dashed, the running row turns paper,
    a gate waits with Approve and Reject */
