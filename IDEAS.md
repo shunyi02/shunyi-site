@@ -29,19 +29,17 @@ game layer (tilt cards, quest-log timeline, skill slots).
 
 ## Basketball and music
 
-The desk already has a basketball hoop (click the ball to shoot). Still to do:
+The desk has a basketball hoop (click the ball to shoot) and the footer dino dribbles and dunks. Still to do:
 
-9. **A basketball dino.** The footer dino dribbles a ball as it runs; click it and it jumps and dunks into a
-   small hoop at the end of the dashed line.
-10. **A shot clock on the agent run.** On the products page, a 24-second shot clock counts down while the
+9. **A shot clock on the agent run.** On the products page, a 24-second shot clock counts down while the
     playable agent run waits at an approval gate.
-11. **A record player on the desk.** A small turntable on the 3D desk; click it and the record spins faster
+10. **A record player on the desk.** A small turntable on the 3D desk; click it and the record spins faster
     and music notes float up. Silent.
-12. **"Now playing" in the footer.** A strip like "On repeat: [song] by [artist]" with small bouncing bars,
+11. **"Now playing" in the footer.** A strip like "On repeat: [song] by [artist]" with small bouncing bars,
     linking to the song. Needs the song from me, and keeping it up to date.
-13. **Interests in the Background section.** Add basketball and music as plain lines in the "Beyond work"
+12. **Interests in the Background section.** Add basketball and music as plain lines in the "Beyond work"
     list, so recruiters see them without finding the 3D extras. Needs the wording from me.
-14. If sound effects (7) are built: a swish for the hoop and a short chime when the agent run ships.
+13. If sound effects (7) are built: a swish for the hoop and a short chime when the agent run ships.
 
 Suggested order: 1, 2 and 3 first (they fill real gaps), then 5 for one stand-out playful feature. Of the
-basketball and music ideas, 11 and 13 first.
+basketball and music ideas, 10 and 12 first.
