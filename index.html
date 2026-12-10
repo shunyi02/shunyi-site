@@ -219,7 +219,7 @@
 
     <div class="grid three" role="tabpanel" id="panel-work" aria-labelledby="tab-work">
       <article class="proj feature">
-        <div class="proj-top"><span class="tag">Work · Acclaim Systems · 2026</span><span class="pill">In progress</span></div>
+        <div class="proj-top"><span class="tag">Work · Acclaim Systems · 2026</span><span class="stamp active">In progress</span></div>
         <h3>ERP implementation on Odoo</h3>
         <div class="kpis">
           <div><span class="k">Odoo</span><span class="kl">Platform</span></div>
@@ -237,7 +237,7 @@
         <div class="stack">Odoo · Python · PostgreSQL · Data migration · System testing</div>
       </article>
       <article class="proj">
-        <div class="proj-top"><span class="tag">Work · Plover · 2026</span></div>
+        <div class="proj-top"><span class="tag">Work · Plover · 2026</span><span class="stamp">Complete</span></div>
         <h3>Travel SaaS platform delivery</h3>
         <p>Product specialist on a travel SaaS platform: turning client requirements into working setups and supporting adoption.</p>
         <ul class="points">
@@ -248,7 +248,7 @@
         <div class="stack">SaaS · APIs · Python · LLMs</div>
       </article>
       <article class="proj">
-        <div class="proj-top"><span class="tag">Work · Onnet · 2025</span></div>
+        <div class="proj-top"><span class="tag">Work · Onnet · 2025</span><span class="stamp">Complete</span></div>
         <h3>Odoo ERP development</h3>
         <p>Developing and customizing Odoo ERP systems for clients across different industries.</p>
         <ul class="points">
@@ -259,7 +259,7 @@
         <div class="stack">Odoo · Python · PostgreSQL · RAG</div>
       </article>
       <article class="proj">
-        <div class="proj-top"><span class="tag">Work · Freelance · 2024</span></div>
+        <div class="proj-top"><span class="tag">Work · Freelance · 2024</span><span class="stamp">Complete</span></div>
         <h3>Property booking automation</h3>
         <p>A Selenium bot that automates bookings on a property platform, wired into companion web and mobile apps.</p>
         <div class="stack">Selenium · Flutter · Django · MySQL</div>
@@ -268,6 +268,7 @@
 
     <div class="grid" role="tabpanel" id="panel-awards" aria-labelledby="tab-awards" hidden>
       <article class="proj award-card">
+        <span class="medal" aria-hidden="true">3rd</span>
         <div class="place">2nd Runner Up</div>
         <div class="event">BRIDGE3 Hackathon · Malaysia Blockchain Week 2024</div>
         <h3>Blockchain fund management</h3>
@@ -275,6 +276,7 @@
         <div class="pc-foot"><span class="stack">Blockchain · Flask · MongoDB</span><a class="pc-link" href="https://github.com/shunyi02/Roti-Canai-2.0" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="proj award-card">
+        <span class="medal rosette" aria-hidden="true">Top 13</span>
         <div class="place">Top 13 Finalist</div>
         <div class="event">Alibaba Cloud Malaysia AI Hackathon 2025</div>
         <h3>AI-powered inventory management</h3>
@@ -494,6 +496,18 @@
         [].forEach.call(panel.querySelectorAll('.proj'),function(c,i){ c.style.setProperty('--i',i); c.classList.add('in'); }); }
     });
     moveInd(t); if(focus) t.focus();
+    if(t.id==='tab-awards') unveil();
+  }
+  /* the first time the Awards tab opens, each award turns over from a locked card to reveal itself */
+  var unveiled=false;
+  function unveil(){
+    if(unveiled) return; unveiled=true;
+    dispatchEvent(new CustomEvent('achieve',{detail:'trophy'}));
+    if(reduce) return;
+    var pa=document.getElementById('panel-awards');
+    [].forEach.call(pa.querySelectorAll('.award-card'),function(c,i){ c.style.setProperty('--i',i); });
+    pa.classList.add('unveil');
+    setTimeout(function(){ pa.classList.remove('unveil'); },2200);
   }
   tabs.forEach(function(t,i){
     t.addEventListener('click',function(){select(t)});

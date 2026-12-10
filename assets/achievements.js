@@ -7,7 +7,8 @@
     tamer:['Dino tamer','Paused the footer dino'],
     finisher:['Completionist','Made it to the contact section'],
     release:['Release approved','Played an agent run through to live'],
-    collector:['Card collector','Flipped every product card']
+    collector:['Card collector','Flipped every product card'],
+    trophy:['Trophy hunter','Opened the trophy room']
   };
   var total=Object.keys(LIST).length, got={}, n=0, timer;
   try{ got=JSON.parse(sessionStorage.getItem('ach'))||{}; n=Object.keys(got).length; }catch(e){}
