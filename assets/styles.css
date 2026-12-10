@@ -464,3 +464,52 @@ footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% -
 .ach-b span{font-size:13.5px}
 @keyframes ach-in{from{opacity:0;transform:translateY(16px) scale(.96)}}
 @media (prefers-reduced-motion:reduce){.ach{animation:none}.ach.out{transition:none}.job::before{transition:none}}
+
+/* products page: collectible product cards. The front is a button that flips the card to its details */
+.ccard{perspective:1400px;min-width:0;transition:transform .2s ease}
+.cc-inner{display:grid;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.8,.2,1)}
+.ccard.flipped .cc-inner{transform:rotateY(180deg)}
+.cc-face{grid-area:1/1;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-width:0;padding:22px;
+  border-radius:14px;border:2px solid var(--coal);background:var(--paper);color:var(--coal);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cc-back{transform:rotateY(180deg)}
+.cc-front{font:inherit;text-align:left;cursor:pointer;transition:box-shadow .2s ease}
+.ccard:hover .cc-front{box-shadow:var(--pop)}
+.cc-front:focus-visible,.cc-back .mini:focus-visible{outline:2px solid var(--coal);outline-offset:3px}
+/* the foil: a lime stripe that sweeps across the front on hover */
+.cc-front::after{content:"";position:absolute;z-index:0;top:-20%;bottom:-20%;left:-40%;width:22%;background:var(--lime);transform:skewX(-18deg) translateX(0);transition:transform .7s cubic-bezier(.3,.8,.2,1)}
+.ccard:hover .cc-front::after{transform:skewX(-18deg) translateX(780%)}
+.cc-front > *{position:relative;z-index:1}
+.cc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cc-art{display:grid;place-items:center;height:118px;border-radius:10px;border:2px solid var(--coal);background:var(--blue);color:var(--paper)}
+.cc-art svg{width:52px;height:52px}
+.cc-name{font-family:var(--f-display);font-size:20px;font-weight:700;line-height:1.2;margin-top:4px}
+.cc-line{font-size:15px}
+.cc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--coal);border:2px solid var(--coal);border-radius:10px;overflow:hidden}
+.cc-stats > span{background:var(--paper);padding:8px 10px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;min-width:0}
+.cc-stats b{display:block;font-family:var(--f-display);font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
+.cc-flip{margin-top:auto;padding-top:4px;font-size:13.5px;font-weight:600}
+.cc-back h3{font-size:19px}
+.cc-back p{font-size:15px}
+.cc-back .pc-foot{margin-top:auto}
+.cc-backbtn{align-self:flex-start}
+@media (prefers-reduced-motion:reduce){.ccard,.cc-inner,.cc-front,.cc-front::after{transition:none}}
+
+/* products page: the agent run the visitor plays. Queued rows are dashed, the running row turns paper,
+   a gate waits with Approve and Reject */
+.wf:focus{outline:none}
+.wf-row.queued,.wf-row.queued .wf-st{border-style:dashed}
+.wf-row.running:not(.gate){background:var(--paper);color:var(--coal);border-color:var(--paper)}
+.wf-row.running:not(.gate) .wf-st{border-color:var(--coal)}
+.wf-row.gate.running{box-shadow:0 0 0 2px var(--paper)}
+.wf-st.ask{display:flex;gap:6px;padding:0;border:0}
+.wf-st.ask button{font:inherit;font-size:10.5px;padding:2px 10px;border-radius:999px;border:1.5px solid var(--coal);background:var(--coal);color:var(--paper);cursor:pointer}
+.wf-st.ask button + button{background:var(--lime);color:var(--coal)}
+.wf-st.ask button:hover{transform:translateY(-1px)}
+.wf-st.ask button:focus-visible{outline:2px solid var(--coal);outline-offset:2px}
+.wf-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 18px 6px}
+.wf-ctl .wf-run{--bg:var(--lime);--ink:var(--coal);border-color:var(--lime)}
+.wf-ctl .wf-run:hover{box-shadow:3px 3px 0 var(--paper)}
+.wf-ctl .wf-run:disabled{cursor:default;transform:none;box-shadow:none}
+.wf-ctl .wf-run:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.wf-live{font-family:var(--f-mono);font-size:11.5px;min-width:0}
+@media (prefers-reduced-motion:reduce){.wf-st.ask button:hover{transform:none}}

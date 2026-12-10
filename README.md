@@ -36,6 +36,8 @@ python3 -m http.server 8000
   MIT). Each object links to a section. It loads after the page is idle; without WebGL, or with Save-Data on,
   the hero keeps its CSS shapes.
 - Game layer: cards tilt toward the mouse, experience checkpoints turn into diamonds, skill slots flip in,
-  and `assets/achievements.js` shows in-memory achievement toasts (nothing is stored).
+  and `assets/achievements.js` shows achievement toasts (kept in sessionStorage for the visit only).
+- Products page: product cards flip to their details, and the agent workflow panel can be played
+  (Run, then Approve or Reject at each gate).
 - Animations respect the visitor's "reduce motion" setting.
 - To add a headshot, replace the `SY` monogram (`<span class="mark">`) with an `<img>`.
