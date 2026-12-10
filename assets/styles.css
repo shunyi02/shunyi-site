@@ -319,6 +319,20 @@ footer .m{font-family:var(--f-mono);font-size:12.5px}
 @media (max-width:880px){.soon-panel{grid-template-columns:1fr;padding:36px 22px;gap:36px}}
 @media (max-width:620px){.g-head,.g-row{grid-template-columns:84px 1fr}.g-today{left:calc(18px + 84px + 12px + (100% - 36px - 96px) * .42)}}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}.g-bar{transition:none}}
+/* the agent workflow panel: paper, with the black run window; the human gates are lime */
+.soon-panel.paper{--bg:var(--paper);--card:var(--paper);--ink:var(--coal);--line:var(--coal);--muted:var(--coal);border:2px solid var(--coal)}
+.wf .mock-body{gap:6px}
+.wf-row{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);
+  transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 140ms)}
+.wf-n{font-family:var(--f-mono);font-size:10.5px}
+.wf-lbl{display:flex;gap:8px;align-items:baseline;min-width:0;font-size:12.5px}
+.wf-lbl b{font-weight:600;white-space:nowrap}
+.wf-lbl small{font-family:var(--f-mono);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf-st{font-family:var(--f-mono);font-size:10.5px;padding:1px 8px;border-radius:999px;border:1.5px solid var(--line)}
+.wf-row.gate{background:var(--lime);color:var(--coal);border-color:var(--lime)}
+.wf-row.gate .wf-st{border-color:var(--coal)}
+.js .mock:not(.go) .wf-row{opacity:0;transform:translateY(6px)}
+@media (prefers-reduced-motion:reduce){.wf-row{transition:none}}
 
 /* status dots (shared with the products page) */
 .st{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:3px 11px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);background:var(--bg)}
