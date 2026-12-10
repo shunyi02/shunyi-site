@@ -50,7 +50,7 @@
     </ul>
   </nav>
 
-  <header class="hero" id="top">
+  <header class="hero" id="top" data-scene="desk">
     <div class="hero-inner">
       <div class="hero-text">
         <div class="label">Digital Systems Engineer · Singapore</div>
@@ -580,9 +580,9 @@
 </script>
 <script type="module" src="assets/moments/moments.js"></script>
 <script type="module">
-/* the 3D desk in the hero loads after the page is idle; without WebGL the CSS shapes stay */
+/* the 3D scene in the hero loads after the page is idle; without WebGL the CSS shapes stay */
 if(!(navigator.connection&&navigator.connection.saveData)){
-  const go=()=>import('./assets/desk3d.js').catch(()=>{});
+  const go=()=>import('./assets/scene3d.js').catch(()=>{});
   'requestIdleCallback' in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300);
 }
 </script>

@@ -2,7 +2,7 @@
    the count carries between pages in one visit; cleared when the tab closes, never sent anywhere. Other scripts unlock one with dispatchEvent(new CustomEvent('achieve',{detail:id})). */
 (function(){
   var LIST={
-    explorer:['Explorer','Jumped in from the 3D desk'],
+    explorer:['Explorer','Jumped in from a 3D scene'],
     loadout:['Loadout picked','Opened a skill kit'],
     tamer:['Dino tamer','Paused the footer dino'],
     finisher:['Completionist','Made it to the contact section'],

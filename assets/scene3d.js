@@ -1,6 +1,7 @@
-// The hero desk: a small Three.js diorama drawn in the site's four colours, flat fills with black outlines
-// and a hard black shadow, like the rest of the page. Each object on it links to a section.
-// Loaded lazily by index.html; if anything here throws, the hero keeps its CSS shapes.
+// The hero scenes: small Three.js dioramas drawn in the site's four colours, flat fills with black outlines
+// and a hard black shadow, like the rest of the page. Each object links to a section. The hero's
+// data-scene picks one: "desk" (index.html) or "podium" (products.html).
+// Loaded lazily by each page; if anything here throws, the hero keeps its CSS shapes.
 import * as T from './vendor/three/three.module.js';
 import { LineSegments2 } from './vendor/three/LineSegments2.js';
 import { LineSegmentsGeometry } from './vendor/three/LineSegmentsGeometry.js';
@@ -44,24 +45,26 @@ function part(parent, geo, color, { at = [0, 0, 0], rot = [0, 0, 0], round = fal
   return m;
 }
 // a surface that shows only the shadows falling on it, in solid black
-function shadowOn(w, d, y, x = 0, z = 0) {
+function shadowOn(w, d, y, x = 0, z = 0, parent = world) {
   const p = new T.Mesh(new T.PlaneGeometry(w, d), new T.ShadowMaterial({ color: C.coal, opacity: 1 }));
   p.rotation.x = -Math.PI / 2;
   p.position.set(x, y, z);
   p.receiveShadow = true;
-  world.add(p);
+  parent.add(p);
 }
-function group(at, ry = 0) {
+function group(at, ry = 0, parent = world) {
   const g = new T.Group();
   g.position.set(...at);
   g.rotation.y = ry;
-  world.add(g);
+  parent.add(g);
   return g;
 }
 
-// floor tile and desk
+// the blue floor tile both scenes stand on
 part(world, B(8, 0.4, 8), C.blue, { at: [0, -0.2, 0] });
 shadowOn(8, 8, 0.005);
+
+function deskScene() {
 const desk = group([-0.6, 0, -1.2]);
 const TOP = 2.125;
 part(desk, B(4.6, 0.25, 2.4), C.paper, { at: [0, 2, 0] });
@@ -103,13 +106,73 @@ coin.add(spin);
 const face = part(spin, new T.CylinderGeometry(0.55, 0.55, 0.14, 32), C.lime, { rot: [Math.PI / 2, 0, 0], round: true });
 part(spin, B(0.12, 0.5, 0.16), C.coal);
 
-const items = [
-  { g: laptop, accent: screen, href: '#projects', label: 'Projects', tipY: 1.5 },
-  { g: board, accent: panel, href: '#delivery', label: 'Delivery', tipY: 3.1 },
-  { g: crates, accent: crate, href: '#skills', label: 'Skills', tipY: 3.1 },
-  { g: mug, accent: cup, href: '#contact', label: 'Contact', tipY: 0.9 },
-  { g: coin, accent: face, href: '#products', label: 'Products', tipY: 0.9 },
-];
+return {
+  hint: 'Tip: click things on the desk', spin, float: coin,
+  items: [
+    { g: laptop, accent: screen, href: '#projects', label: 'Projects', tipY: 1.5 },
+    { g: board, accent: panel, href: '#delivery', label: 'Delivery', tipY: 3.1 },
+    { g: crates, accent: crate, href: '#skills', label: 'Skills', tipY: 3.1 },
+    { g: mug, accent: cup, href: '#contact', label: 'Contact', tipY: 0.9 },
+    { g: coin, accent: face, href: '#products', label: 'Products', tipY: 0.9 },
+  ],
+};
+}
+
+// a winners' podium with one model per product, turned to face the camera
+function podiumScene() {
+const pod = group([0, 0, -0.5], Math.PI / 4);
+[[0, 1.5, C.lime], [-2, 1.0, C.paper], [2, 0.6, C.paper]].forEach(([x, h, c]) => {
+  part(pod, B(1.95, h, 1.95), c, { at: [x, h / 2, 0] });
+  shadowOn(1.95, 1.95, h + 0.005, x, 0, pod);
+});
+
+// first place, Surat: a small planning board
+const surat = group([0, 1.5, 0], 0, pod);
+for (const x of [-0.7, 0.7]) part(surat, B(0.1, 1.7, 0.1), C.coal, { at: [x, 0.85, -0.1] });
+const sBoard = part(surat, B(1.7, 1.1, 0.08), C.paper, { at: [0, 1.05, -0.02] });
+[[0.9, -0.3, 1.32, C.blue], [1.1, 0.15, 1.05, C.coal], [0.7, 0.3, 0.78, C.blue]].forEach(([w, x, y, c]) =>
+  part(surat, B(w, 0.16, 0.03), c, { at: [x, y, 0.04] }));
+
+// second place, the stock digest: an envelope standing on its edge
+const digest = group([-2, 1.0, 0], 0, pod);
+const env = part(digest, B(1.3, 0.85, 0.12), C.paper, { at: [0, 0.43, 0] });
+part(digest, B(0.76, 0.06, 0.02), C.coal, { at: [-0.31, 0.62, 0.07], rot: [0, 0, -0.5] });
+part(digest, B(0.76, 0.06, 0.02), C.coal, { at: [0.31, 0.62, 0.07], rot: [0, 0, 0.5] });
+part(digest, B(0.22, 0.26, 0.02), C.lime, { at: [0.42, 0.22, 0.07] });
+
+// third place, the advisory tool: a rising bar chart
+const fyp = group([2, 0.6, 0], 0, pod);
+part(fyp, B(1.3, 0.1, 0.8), C.coal, { at: [0, 0.05, 0] });
+const bars = [[-0.4, 0.45], [0, 0.75], [0.4, 1.1]].map(([x, h]) => part(fyp, B(0.28, h, 0.28), C.blue, { at: [x, 0.1 + h / 2, 0] }));
+bars.forEach(b => { b.material = bars[0].material; }); // one material, so the whole chart lights up
+
+// beside the podium, the agent workflow: a robot
+const bot = group([-1.2, 0, 2.2], 0, pod);
+part(bot, B(0.9, 0.9, 0.7), C.coal, { at: [0, 0.45, 0] });
+const head = part(bot, B(0.75, 0.55, 0.6), C.paper, { at: [0, 1.2, 0] });
+for (const x of [-0.17, 0.17]) part(bot, B(0.12, 0.12, 0.02), C.lime, { at: [x, 1.24, 0.31] });
+part(bot, B(0.06, 0.35, 0.06), C.coal, { at: [0, 1.65, 0] });
+part(bot, new T.SphereGeometry(0.1, 16, 12), C.lime, { at: [0, 1.88, 0], round: true });
+
+// a medal spinning over first place
+const medal = group([0, 4.1, 0], 0, pod);
+const spin = new T.Group();
+medal.add(spin);
+part(spin, new T.CylinderGeometry(0.4, 0.4, 0.12, 32), C.lime, { rot: [Math.PI / 2, 0, 0], round: true });
+part(spin, B(0.1, 0.36, 0.14), C.coal);
+
+return {
+  hint: 'Tip: click a product on the podium', spin, float: null,
+  items: [
+    { g: surat, accent: sBoard, href: '#surat', label: 'Surat', tipY: 2.0 },
+    { g: digest, accent: env, href: '#shipped', label: 'Stock digest', tipY: 1.2 },
+    { g: fyp, accent: bars[0], href: '#shipped', label: 'Advisory tool', tipY: 1.5 },
+    { g: bot, accent: head, href: '#agents', label: 'Agent workflow', tipY: 2.3 },
+  ],
+};
+}
+
+const { items, spin, float, hint: hintText } = (hero.dataset.scene === 'podium' ? podiumScene : deskScene)();
 const targets = [];
 for (const it of items) {
   it.y0 = it.g.position.y;
@@ -135,7 +198,7 @@ tip.setAttribute('aria-hidden', 'true');
 const hint = document.createElement('p');
 hint.className = 'd3-hint';
 hint.setAttribute('aria-hidden', 'true');
-hint.textContent = 'Tip: click things on the desk';
+hint.textContent = hintText;
 hero.append(canvas, tip, hint);
 
 function fit() {
@@ -192,7 +255,7 @@ function frame(now) {
     const ease = Math.min(1, dt * 4);
     world.rotation.y += (nx * 0.22 + p * 0.6 - world.rotation.y) * ease;
     world.rotation.x += (ny * 0.05 - world.rotation.x) * ease;
-    spin.rotation.y += dt * 1.6;
+    if (spin) spin.rotation.y += dt * 1.6;
   }
   const s = (now - t0) / 1000;
   items.forEach((it, i) => {
@@ -200,7 +263,7 @@ function frame(now) {
     const k = reduce ? 1 : Math.max(0, Math.min(1, (s - 0.15 - i * 0.12) / 0.7));
     const lift = it === hover ? 0.35 : 0;
     it.lift = reduce ? lift : it.lift + (lift - it.lift) * Math.min(1, dt * 10);
-    const bob = it.g === coin && !reduce ? Math.sin(now / 600) * 0.12 : 0;
+    const bob = it.g === float && !reduce ? Math.sin(now / 600) * 0.12 : 0;
     it.g.position.y = it.y0 + it.lift + bob + (1 - backOut(k)) * 4;
     it.g.scale.setScalar(Math.max(0.001, Math.min(1, k * 2)));
   });

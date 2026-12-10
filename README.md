@@ -32,8 +32,8 @@ python3 -m http.server 8000
 
 ## Notes
 
-- The hero shows a small 3D desk (`assets/desk3d.js`, Three.js r187 vendored in `assets/vendor/three`,
-  MIT). Each object links to a section. It loads after the page is idle; without WebGL, or with Save-Data on,
+- Each hero shows a small 3D scene (`assets/scene3d.js`, Three.js r187 vendored in `assets/vendor/three`,
+  MIT): a desk on the home page, a product podium on the products page. Each object links to a section. It loads after the page is idle; without WebGL, or with Save-Data on,
   the hero keeps its CSS shapes.
 - Game layer: cards tilt toward the mouse, experience checkpoints turn into diamonds, skill slots flip in,
   and `assets/achievements.js` shows achievement toasts (kept in sessionStorage for the visit only).

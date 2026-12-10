@@ -439,6 +439,8 @@ footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% -
 .d3-hint{position:absolute;right:24px;bottom:16px;font-family:var(--f-mono);font-size:12px;opacity:0;transition:opacity .8s ease .9s}
 .hero.is-3d .d3-hint{opacity:1}
 @media (max-width:880px){.d3{width:100%;height:190px}.d3-hint{display:none}}
+/* the products hero has less top padding on small screens, so make room for its podium */
+@media (max-width:880px){.hero.phero.is-3d .hero-inner{padding-top:200px}}
 @media (prefers-reduced-motion:reduce){.d3,.d3-hint{transition:none}}
 
 /* cards tilt toward the mouse (set by index.html only for a mouse and without reduced motion) */

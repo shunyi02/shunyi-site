@@ -42,7 +42,7 @@ nav ul a.here{color:var(--ink);font-weight:500}
     <span class="brand"><span class="mark" aria-hidden="true">SY</span>Ng Shun Yi</span>
   </nav>
 
-  <header class="hero phero" id="top">
+  <header class="hero phero" id="top" data-scene="podium">
     <div class="hero-inner">
       <div class="hero-text">
         <div class="label">Products</div>
@@ -315,5 +315,12 @@ nav ul a.here{color:var(--ink);font-weight:500}
 <script src="assets/dino.js" defer></script>
 <script src="assets/surat-form.js" defer></script>
 <script src="assets/achievements.js" defer></script>
+<script type="module">
+/* the 3D podium in the hero loads after the page is idle; without WebGL the CSS shapes stay */
+if(!(navigator.connection&&navigator.connection.saveData)){
+  const go=()=>import('./assets/scene3d.js').catch(()=>{});
+  'requestIdleCallback' in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300);
+}
+</script>
 </body>
 </html>
