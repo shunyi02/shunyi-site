@@ -106,6 +106,58 @@ coin.add(spin);
 const face = part(spin, new T.CylinderGeometry(0.55, 0.55, 0.14, 32), C.lime, { rot: [Math.PI / 2, 0, 0], round: true });
 part(spin, B(0.12, 0.5, 0.16), C.coal);
 
+// basketball hoop at the back-left corner, turned to face the camera
+const hoop = group([-3.4, 0, -3.3], Math.PI / 4);
+part(hoop, B(0.16, 3.6, 0.16), C.coal, { at: [0, 1.8, 0] });
+part(hoop, B(0.12, 0.12, 0.5), C.coal, { at: [0, 3.3, 0.25] });
+part(hoop, B(1.5, 1.0, 0.08), C.paper, { at: [0, 3.55, 0.5] });
+part(hoop, B(0.55, 0.4, 0.02), C.blue, { at: [0, 3.4, 0.55] });
+const rim = part(hoop, new T.TorusGeometry(0.3, 0.04, 8, 24), C.lime, { at: [0, 3.15, 0.88], rot: [Math.PI / 2, 0, 0], round: true });
+const net = part(hoop, new T.CylinderGeometry(0.3, 0.2, 0.4, 10, 1, true), C.paper, { at: [0, 2.93, 0.88] });
+net.material.side = T.DoubleSide;
+
+// the ball: click it and it arcs into the hoop, swishes, bounces and rolls back
+const ball = group([-1.5, 0.28, 0.8]);
+const skin = part(ball, new T.SphereGeometry(0.28, 24, 16), C.lime, { round: true });
+part(ball, new T.TorusGeometry(0.28, 0.018, 6, 32), C.coal);
+part(ball, new T.TorusGeometry(0.28, 0.018, 6, 32), C.coal, { rot: [0, Math.PI / 2, 0] });
+const home = ball.position.clone(), rimAt = new T.Vector3(), floorAt = new T.Vector3();
+let shot = null, streak = 0;
+function shoot() {
+  if (shot) return;
+  rim.getWorldPosition(rimAt);
+  world.worldToLocal(rimAt);
+  floorAt.set(rimAt.x, 0.28, rimAt.z);
+  shot = { t0: performance.now(), scored: false };
+}
+function play(now) { // moves the ball while a shot is on; returns false when there is none
+  if (!shot) return false;
+  const t = (now - shot.t0) / 1000, p = ball.position, top = rimAt.y + 0.35;
+  if (t < 0.75) { // the arc up to just above the rim
+    const k = t / 0.75;
+    p.lerpVectors(home, rimAt, k);
+    p.y = home.y + (top - home.y) * k + 8 * k * (1 - k);
+  } else if (t < 1.0) { // through the net
+    const k = (t - 0.75) / 0.25;
+    p.set(rimAt.x, top - k, rimAt.z);
+    net.scale.y = 1 - 0.35 * Math.sin(k * Math.PI);
+    if (!shot.scored) { shot.scored = true; streak++; callout(rim, 0.9, streak > 1 ? 'Swish! ' + streak + ' in a row' : 'Swish!', 1400); }
+  } else if (t < 1.6) { // drop to the floor and one bounce
+    const k = (t - 1.0) / 0.6, from = top - 1;
+    net.scale.y = 1;
+    p.set(rimAt.x, k < 0.5 ? from + (0.28 - from) * (k / 0.5) ** 2 : 0.28 + 2.8 * ((k - 0.5) / 0.5) * (1 - (k - 0.5) / 0.5), rimAt.z);
+  } else if (t < 2.8) { // roll home
+    const k = (t - 1.6) / 1.2;
+    p.lerpVectors(floorAt, home, 1 - (1 - k) ** 2);
+  } else {
+    p.copy(home);
+    shot = null;
+    return false;
+  }
+  ball.rotation.z -= 0.12;
+  return true;
+}
+
 return {
   hint: 'Tip: click things on the desk', spin, float: coin,
   items: [
@@ -114,6 +166,7 @@ return {
     { g: crates, accent: crate, href: '#skills', label: 'Skills', tipY: 3.1 },
     { g: mug, accent: cup, href: '#contact', label: 'Contact', tipY: 0.9 },
     { g: coin, accent: face, href: '#products', label: 'Products', tipY: 0.9 },
+    { g: ball, accent: skin, action: shoot, play, label: 'Take a shot', tipY: 0.7 },
   ],
 };
 }
@@ -225,7 +278,7 @@ function setHover(it) {
   if (it === hover) return;
   if (hover) hover.accent.material.color.setHex(hover.base);
   hover = it;
-  if (it) { it.accent.material.color.setHex(it.hl); tip.textContent = it.label + ' →'; }
+  if (it) { it.accent.material.color.setHex(it.hl); tip.textContent = it.label + (it.href ? ' →' : ''); }
   tip.hidden = !it;
   canvas.style.cursor = it ? 'pointer' : '';
   kick();
@@ -235,6 +288,7 @@ canvas.addEventListener('pointerleave', () => setHover(null));
 canvas.addEventListener('click', e => {
   const it = pick(e);
   if (!it) return;
+  if (it.action) { it.action(); kick(); return; }
   document.querySelector(it.href).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 });
 
@@ -257,7 +311,9 @@ function frame(now) {
     if (spin) spin.rotation.y += dt * 1.6;
   }
   const s = (now - t0) / 1000;
+  let busy = false;
   items.forEach((it, i) => {
+    if (it.play && it.play(now)) { busy = true; return; } // a shot in progress moves the ball itself
     // on load each object drops onto the desk in turn
     const k = reduce ? 1 : Math.max(0, Math.min(1, (s - 0.15 - i * 0.12) / 0.7));
     const lift = it === hover ? 0.35 : 0;
@@ -267,15 +323,22 @@ function frame(now) {
     it.g.scale.setScalar(Math.max(0.001, Math.min(1, k * 2)));
   });
   renderer.render(scene, cam);
-  if (hover) {
-    hover.g.getWorldPosition(v);
-    v.y += hover.tipY;
+  if (call && now > call.until) { call = null; if (!hover) tip.hidden = true; }
+  const at = hover ? [hover.g, hover.tipY] : call ? [call.obj, call.y] : null;
+  if (call && !hover) { tip.textContent = call.text; tip.hidden = false; }
+  if (at) {
+    at[0].getWorldPosition(v);
+    v.y += at[1];
     v.project(cam);
     tip.style.left = canvas.offsetLeft + (v.x + 1) / 2 * canvas.clientWidth + 'px';
     tip.style.top = canvas.offsetTop + (1 - v.y) / 2 * canvas.clientHeight + 'px';
   }
-  if (!reduce && inView && !document.hidden) raf = requestAnimationFrame(frame);
+  // a shot or a callout keeps frames coming even with reduced motion, since the visitor started it
+  if ((!reduce || busy || call) && inView && !document.hidden) raf = requestAnimationFrame(frame);
 }
+// a short label over an object for a moment, like the "Swish!" after a shot
+let call = null;
+function callout(obj, y, text, ms) { call = { obj, y, text, until: performance.now() + ms }; }
 function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
 new ResizeObserver(fit).observe(canvas);
