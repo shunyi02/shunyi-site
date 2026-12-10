@@ -426,3 +426,41 @@ button.pmini{font:inherit;text-align:left;cursor:pointer;width:100%}
 .dino .spike{fill:var(--lime)}
 /* the privacy note: the last line of the footer */
 footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% - 72ch));font-size:12.5px;line-height:1.6}
+
+/* ===== game layer ===== */
+/* the 3D desk (assets/desk3d.js): its canvas replaces the hero's blue square and lime disc once it renders */
+.d3{position:absolute;z-index:-1;top:0;right:0;width:50%;height:100%;opacity:0;transition:opacity .8s ease;touch-action:pan-y}
+.hero.is-3d .d3{opacity:1}
+.hero.is-3d::before,.hero.is-3d::after{display:none}
+.hero.is-3d .hero-inner{pointer-events:none}
+.hero.is-3d .hero-text{pointer-events:auto}
+.d3-tip{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,calc(-100% - 8px));white-space:nowrap;
+  font-family:var(--f-mono);font-size:12px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--coal);color:var(--paper);box-shadow:3px 3px 0 var(--blue)}
+.d3-hint{position:absolute;right:24px;bottom:16px;font-family:var(--f-mono);font-size:12px;opacity:0;transition:opacity .8s ease .9s}
+.hero.is-3d .d3-hint{opacity:1}
+@media (max-width:880px){.d3{width:100%;height:190px}.d3-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.d3,.d3-hint{transition:none}}
+
+/* cards tilt toward the mouse (set by index.html only for a mouse and without reduced motion) */
+.tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(-2px,-2px)}
+
+/* experience as a quest log: each checkpoint turns into a lime diamond as the scroll passes it */
+.job::before{transition:background .35s,transform .45s cubic-bezier(.2,.8,.2,1.4),border-radius .35s}
+.job.current::before,.job.lit::before{border-radius:2px;transform:rotate(45deg) scale(1.1)}
+
+/* skills as an inventory: opening a kit flips its tool slots in one by one */
+@keyframes slot-in{from{opacity:0;transform:perspective(500px) rotateX(-75deg)}}
+.js .kit.is-on .tool{animation:slot-in .45s cubic-bezier(.2,.8,.2,1.15) backwards;animation-delay:calc(var(--i,0) * 35ms)}
+
+/* achievement toast (assets/achievements.js) */
+.ach{position:fixed;z-index:60;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:12px 18px 12px 12px;border-radius:14px;
+  background:var(--coal);color:var(--paper);border:2px solid var(--coal);box-shadow:4px 4px 0 var(--blue);animation:ach-in .45s cubic-bezier(.2,.8,.2,1.2)}
+.ach.out{opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
+.ach-n{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--lime);color:var(--coal);font-family:var(--f-mono);font-size:13px;font-weight:500}
+.ach-b{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.ach-b small{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ach-b b{font-family:var(--f-display);font-size:16px}
+.ach-b span{font-size:13.5px}
+@keyframes ach-in{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.ach{animation:none}.ach.out{transition:none}.job::before{transition:none}}

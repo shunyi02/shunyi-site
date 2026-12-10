@@ -500,19 +500,25 @@
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){moveInd(curTab())});
   addEventListener('resize',function(){moveInd(curTab())});
 
-  /* 5. card spotlight (mouse only) */
-  if(fine){
-    [].forEach.call(document.querySelectorAll('.proj'),function(c){
+  /* 5. cards tilt toward the mouse in 3D (mouse only, not with reduced motion) */
+  if(fine&&!reduce){
+    [].forEach.call(document.querySelectorAll('.proj,.pmini,.kit,.link-card.go'),function(c){
+      c.classList.add('tilt');
       c.addEventListener('pointermove',function(e){
-        var r=c.getBoundingClientRect();
-        c.style.setProperty('--mx',(e.clientX-r.left)/r.width*100+'%'); c.style.setProperty('--my',(e.clientY-r.top)/r.height*100+'%');
+        var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        c.style.setProperty('--ry',(x*8).toFixed(2)+'deg'); c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');
       });
+      c.addEventListener('pointerleave',function(){ c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
     });
   }
 
   /* skill cards: the one chosen turns blue, the rest go plain */
   var kits=[].slice.call(document.querySelectorAll('.kit[role="button"]'));
-  function pick(k){ kits.forEach(function(x){ var on=x===k; x.classList.toggle('is-on',on); x.setAttribute('aria-pressed',on); }); }
+  function pick(k){
+    kits.forEach(function(x){ var on=x===k; x.classList.toggle('is-on',on); x.setAttribute('aria-pressed',on); });
+    [].forEach.call(k.querySelectorAll('.tool'),function(t,i){ t.style.setProperty('--i',i); });
+    dispatchEvent(new CustomEvent('achieve',{detail:'loadout'}));
+  }
   kits.forEach(function(k){
     k.addEventListener('click',function(){pick(k)});
     k.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(k); } });
@@ -569,6 +575,14 @@
 })();
 </script>
 <script type="module" src="assets/moments/moments.js"></script>
+<script type="module">
+/* the 3D desk in the hero loads after the page is idle; without WebGL the CSS shapes stay */
+if(!(navigator.connection&&navigator.connection.saveData)){
+  const go=()=>import('./assets/desk3d.js').catch(()=>{});
+  'requestIdleCallback' in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300);
+}
+</script>
+<script src="assets/achievements.js" defer></script>
 <script src="assets/contact.js" defer></script>
 <script src="assets/dino.js" defer></script>
 </body>

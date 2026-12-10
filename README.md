@@ -32,7 +32,10 @@ python3 -m http.server 8000
 
 ## Notes
 
-- The hero background uses the [Shaders](https://shaders.com) library (WebGPU), loaded from jsDelivr.
-  Browsers without WebGPU show a static gradient instead.
+- The hero shows a small 3D desk (`assets/desk3d.js`, Three.js r187 vendored in `assets/vendor/three`,
+  MIT). Each object links to a section. It loads after the page is idle; without WebGL, or with Save-Data on,
+  the hero keeps its CSS shapes.
+- Game layer: cards tilt toward the mouse, experience checkpoints turn into diamonds, skill slots flip in,
+  and `assets/achievements.js` shows in-memory achievement toasts (nothing is stored).
 - Animations respect the visitor's "reduce motion" setting.
 - To add a headshot, replace the `SY` monogram (`<span class="mark">`) with an `<img>`.

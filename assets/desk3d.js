@@ -1,0 +1,223 @@
+// The hero desk: a small Three.js diorama drawn in the site's four colours, flat fills with black outlines
+// and a hard black shadow, like the rest of the page. Each object on it links to a section.
+// Loaded lazily by index.html; if anything here throws, the hero keeps its CSS shapes.
+import * as T from './vendor/three/three.module.js';
+import { LineSegments2 } from './vendor/three/LineSegments2.js';
+import { LineSegmentsGeometry } from './vendor/three/LineSegmentsGeometry.js';
+import { LineMaterial } from './vendor/three/LineMaterial.js';
+
+const C = { paper: 0xF6F4EF, coal: 0x16181D, blue: 0x2F5BFF, lime: 0xC8F031 };
+const hero = document.getElementById('top');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const canvas = document.createElement('canvas');
+canvas.className = 'd3';
+canvas.setAttribute('aria-hidden', 'true'); // the same links are in the nav
+const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); // throws without WebGL
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+
+const scene = new T.Scene();
+const cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
+cam.position.set(10, 8.5, 10);
+cam.lookAt(0, 1.3, 0);
+const world = new T.Group();
+world.position.set(0.3, 0, -0.3); // nudged right, clear of the hero text
+scene.add(world);
+
+const line = new LineMaterial({ color: C.coal, linewidth: 2 });
+const B = (w, h, d) => new T.BoxGeometry(w, h, d);
+
+// a flat-coloured mesh with its edges drawn; round parts also get a back-face hull for their silhouette
+function part(parent, geo, color, { at = [0, 0, 0], rot = [0, 0, 0], round = false } = {}) {
+  const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+  m.position.set(...at);
+  m.rotation.set(...rot);
+  m.castShadow = true;
+  m.add(new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new T.EdgesGeometry(geo, 30)), line));
+  if (round) {
+    const hull = new T.Mesh(geo, new T.MeshBasicMaterial({ color: C.coal, side: T.BackSide }));
+    hull.scale.setScalar(1.08);
+    m.add(hull);
+  }
+  parent.add(m);
+  return m;
+}
+// a surface that shows only the shadows falling on it, in solid black
+function shadowOn(w, d, y, x = 0, z = 0) {
+  const p = new T.Mesh(new T.PlaneGeometry(w, d), new T.ShadowMaterial({ color: C.coal, opacity: 1 }));
+  p.rotation.x = -Math.PI / 2;
+  p.position.set(x, y, z);
+  p.receiveShadow = true;
+  world.add(p);
+}
+function group(at, ry = 0) {
+  const g = new T.Group();
+  g.position.set(...at);
+  g.rotation.y = ry;
+  world.add(g);
+  return g;
+}
+
+// floor tile and desk
+part(world, B(8, 0.4, 8), C.blue, { at: [0, -0.2, 0] });
+shadowOn(8, 8, 0.005);
+const desk = group([-0.6, 0, -1.2]);
+const TOP = 2.125;
+part(desk, B(4.6, 0.25, 2.4), C.paper, { at: [0, 2, 0] });
+for (const x of [-2.05, 2.05]) for (const z of [-0.95, 0.95]) part(desk, B(0.22, 1.88, 0.22), C.paper, { at: [x, 0.94, z] });
+shadowOn(4.6, 2.4, TOP + 0.005, -0.6, -1.2);
+
+// laptop: Projects
+const laptop = group([-1.9, TOP, -1.4], 0.35);
+part(laptop, B(1.7, 0.1, 1.15), C.coal, { at: [0, 0.05, 0] });
+const lid = new T.Group();
+lid.position.set(0, 0.1, -0.575);
+lid.rotation.x = -0.22;
+laptop.add(lid);
+part(lid, B(1.7, 1.1, 0.08), C.coal, { at: [0, 0.55, 0] });
+const screen = part(lid, B(1.5, 0.92, 0.02), C.blue, { at: [0, 0.55, 0.05] });
+
+// mug: Contact
+const mug = group([0.7, TOP, -0.6]);
+const cup = part(mug, new T.CylinderGeometry(0.28, 0.25, 0.55, 24), C.lime, { at: [0, 0.275, 0], round: true });
+part(mug, new T.TorusGeometry(0.16, 0.05, 8, 16, Math.PI), C.lime, { at: [0.28, 0.3, 0], rot: [0, 0, -Math.PI / 2], round: true });
+
+// planning board: Delivery
+const board = group([2.5, 0, -1.6], 0.45);
+for (const x of [-1.1, 1.1]) part(board, B(0.14, 2.7, 0.14), C.coal, { at: [x, 1.35, 0] });
+const panel = part(board, B(2.6, 1.7, 0.1), C.paper, { at: [0, 1.95, 0.12] });
+[[1.1, -0.55, 2.4, C.blue], [1.4, 0.2, 1.97, C.coal], [0.9, -0.1, 1.54, C.blue]].forEach(([w, x, y, c]) =>
+  part(board, B(w, 0.2, 0.03), c, { at: [x, y, 0.19] }));
+
+// stacked crates: Skills
+const crates = group([-2.4, 0, 2.2], 0.2);
+const crate = part(crates, B(1.2, 1.2, 1.2), C.paper, { at: [0, 0.6, 0] });
+part(crates, B(0.95, 0.95, 0.95), C.blue, { at: [0.08, 1.675, 0], rot: [0, 0.5, 0] });
+part(crates, B(0.7, 0.7, 0.7), C.coal, { at: [-0.02, 2.5, 0], rot: [0, 0.15, 0] });
+
+// floating coin: Products
+const coin = group([2.3, 1.7, 2.3]);
+const spin = new T.Group();
+coin.add(spin);
+const face = part(spin, new T.CylinderGeometry(0.55, 0.55, 0.14, 32), C.lime, { rot: [Math.PI / 2, 0, 0], round: true });
+part(spin, B(0.12, 0.5, 0.16), C.coal);
+
+const items = [
+  { g: laptop, accent: screen, href: '#projects', label: 'Projects', tipY: 1.5 },
+  { g: board, accent: panel, href: '#delivery', label: 'Delivery', tipY: 3.1 },
+  { g: crates, accent: crate, href: '#skills', label: 'Skills', tipY: 3.1 },
+  { g: mug, accent: cup, href: '#contact', label: 'Contact', tipY: 0.9 },
+  { g: coin, accent: face, href: '#products', label: 'Products', tipY: 0.9 },
+];
+const targets = [];
+for (const it of items) {
+  it.y0 = it.g.position.y;
+  it.lift = 0;
+  it.base = it.accent.material.color.getHex();
+  it.hl = it.base === C.lime ? C.blue : C.lime; // lime things light up blue, the rest lime
+  it.g.traverse(o => { if (o.isMesh && !o.isLineSegments2) { o.userData.item = it; targets.push(o); } });
+}
+
+const sun = new T.DirectionalLight(0xffffff, 1);
+sun.position.set(-7, 12, 1.5); // from the left, so shadows fall down-right like the page's hard shadows
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 40 });
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+// DOM: the label over a hovered object and a one-line hint
+const tip = document.createElement('div');
+tip.className = 'd3-tip';
+tip.hidden = true;
+tip.setAttribute('aria-hidden', 'true');
+const hint = document.createElement('p');
+hint.className = 'd3-hint';
+hint.setAttribute('aria-hidden', 'true');
+hint.textContent = 'Tip: click things on the desk';
+hero.append(canvas, tip, hint);
+
+function fit() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  line.resolution.set(w, h);
+  const a = w / h, hh = a >= 1 ? 6.4 : 6.4 / a; // keep the whole 8x8 tile in view on tall and wide canvases
+  Object.assign(cam, { left: -hh * a, right: hh * a, top: hh, bottom: -hh });
+  cam.updateProjectionMatrix();
+  kick();
+}
+
+let hover = null;
+const ray = new T.Raycaster(), ndc = new T.Vector2(), v = new T.Vector3();
+function pick(e) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, cam);
+  const hit = ray.intersectObjects(targets, false)[0];
+  return hit ? hit.object.userData.item : null;
+}
+function setHover(it) {
+  if (it === hover) return;
+  if (hover) hover.accent.material.color.setHex(hover.base);
+  hover = it;
+  if (it) { it.accent.material.color.setHex(it.hl); tip.textContent = it.label + ' →'; }
+  tip.hidden = !it;
+  canvas.style.cursor = it ? 'pointer' : '';
+  kick();
+}
+canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') setHover(pick(e)); });
+canvas.addEventListener('pointerleave', () => setHover(null));
+canvas.addEventListener('click', e => {
+  const it = pick(e);
+  if (!it) return;
+  dispatchEvent(new CustomEvent('achieve', { detail: 'explorer' }));
+  document.querySelector(it.href).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+});
+
+let nx = 0, ny = 0;
+if (!reduce) addEventListener('pointermove', e => { nx = e.clientX / innerWidth * 2 - 1; ny = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+
+let inView = true, raf = 0, last = 0, t0 = 0;
+const backOut = k => 1 + 2.70158 * (k - 1) ** 3 + 1.70158 * (k - 1) ** 2;
+function frame(now) {
+  raf = 0;
+  if (!t0) t0 = last = now;
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  if (!reduce) {
+    // sway with the pointer and turn a little as the hero scrolls away
+    const p = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / hero.offsetHeight));
+    const ease = Math.min(1, dt * 4);
+    world.rotation.y += (nx * 0.22 + p * 0.6 - world.rotation.y) * ease;
+    world.rotation.x += (ny * 0.05 - world.rotation.x) * ease;
+    spin.rotation.y += dt * 1.6;
+  }
+  const s = (now - t0) / 1000;
+  items.forEach((it, i) => {
+    // on load each object drops onto the desk in turn
+    const k = reduce ? 1 : Math.max(0, Math.min(1, (s - 0.15 - i * 0.12) / 0.7));
+    const lift = it === hover ? 0.35 : 0;
+    it.lift = reduce ? lift : it.lift + (lift - it.lift) * Math.min(1, dt * 10);
+    const bob = it.g === coin && !reduce ? Math.sin(now / 600) * 0.12 : 0;
+    it.g.position.y = it.y0 + it.lift + bob + (1 - backOut(k)) * 4;
+    it.g.scale.setScalar(Math.max(0.001, Math.min(1, k * 2)));
+  });
+  renderer.render(scene, cam);
+  if (hover) {
+    hover.g.getWorldPosition(v);
+    v.y += hover.tipY;
+    v.project(cam);
+    tip.style.left = canvas.offsetLeft + (v.x + 1) / 2 * canvas.clientWidth + 'px';
+    tip.style.top = canvas.offsetTop + (1 - v.y) / 2 * canvas.clientHeight + 'px';
+  }
+  if (!reduce && inView && !document.hidden) raf = requestAnimationFrame(frame);
+}
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+new ResizeObserver(fit).observe(canvas);
+new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) kick(); }).observe(hero);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+fit();
+requestAnimationFrame(() => hero.classList.add('is-3d'));
