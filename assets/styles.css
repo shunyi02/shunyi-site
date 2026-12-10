@@ -555,3 +555,24 @@ footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% -
 #panel-awards.unveil .award-card::after{content:"?";position:absolute;inset:-2px;z-index:2;border-radius:14px;display:grid;place-items:center;
   background:var(--coal);color:var(--lime);font-family:var(--f-display);font-size:64px;font-weight:700;pointer-events:none;
   animation:unlock .8s both;animation-delay:calc(.15s + var(--i,0) * 220ms)}
+
+/* the at-a-glance strip as a character sheet: the stack as equipped items, rows that fill in on load
+   one by one, and icon tiles that pop on hover */
+.spec dd.equip{gap:6px}
+.spec dd.equip .item{display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 3px;border-radius:8px;border:1.5px solid var(--line);
+  font-family:var(--f-mono);font-size:12px;transition:transform .2s ease,box-shadow .2s ease}
+.spec dd.equip .item:hover{transform:translateY(-1px);box-shadow:2px 2px 0 var(--lime)}
+.spec dd.equip .tb{--bg:var(--paper);--ink:var(--coal);width:auto;min-width:24px;height:24px;padding:0 4px;border:0;border-radius:6px}
+.spec dd.equip .tb svg{width:15px;height:15px}
+.spec dd.equip .tb svg.wide{width:24px}
+.spec dd.equip .tb b{font-family:var(--f-mono);font-size:11px;font-weight:500}
+.spec .row{transition:transform .2s ease}
+.spec .s-ico{transition:transform .35s cubic-bezier(.2,.8,.2,1.5),background-color .2s,color .2s}
+.spec .row:hover{transform:translateY(-2px)}
+.spec .row:hover .s-ico{background:var(--lime);color:var(--coal);transform:rotate(-8deg) scale(1.1)}
+@keyframes stat-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:no-preference){
+  .mo-js .spec .row{animation:stat-in .45s cubic-bezier(.2,.8,.2,1.2) backwards;animation-delay:calc(.2s + var(--i,0) * 90ms)}
+  .spec .row:nth-child(2){--i:1}.spec .row:nth-child(3){--i:2}.spec .row:nth-child(4){--i:3}.spec .row:nth-child(5){--i:4}.spec .row:nth-child(6){--i:5}
+}
+@media (prefers-reduced-motion:reduce){.spec .row,.spec .s-ico,.spec dd.equip .item{transition:none}.spec .row:hover,.spec .row:hover .s-ico,.spec dd.equip .item:hover{transform:none}}
