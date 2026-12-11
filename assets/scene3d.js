@@ -95,7 +95,7 @@ const cup = part(mug, new T.CylinderGeometry(0.28, 0.25, 0.55, 24), C.lime, { at
 part(mug, new T.TorusGeometry(0.16, 0.05, 8, 16, Math.PI), C.lime, { at: [0.28, 0.3, 0], rot: [0, 0, -Math.PI / 2], round: true });
 
 // planning board: Delivery
-const board = group([2.5, 0, -1.6], 0.45);
+const board = group([2.9, 0, -1.8], 1.1); // turned side-on so it clears the desk and stays on the tile
 for (const x of [-1.1, 1.1]) part(board, B(0.14, 2.7, 0.14), C.coal, { at: [x, 1.35, 0] });
 const panel = part(board, B(2.6, 1.7, 0.1), C.paper, { at: [0, 1.95, 0.12] });
 [[1.1, -0.55, 2.4, C.blue], [1.4, 0.2, 1.97, C.coal], [0.9, -0.1, 1.54, C.blue]].forEach(([w, x, y, c]) =>
