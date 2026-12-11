@@ -81,6 +81,14 @@ laptop.add(lid);
 part(lid, B(1.7, 1.1, 0.08), C.coal, { at: [0, 0.55, 0] });
 const screen = part(lid, B(1.5, 0.92, 0.02), C.blue, { at: [0, 0.55, 0.05] });
 
+// trophy: Experience
+const trophy = group([1.6, TOP, 0.35], -0.3);
+part(trophy, B(0.5, 0.12, 0.5), C.coal, { at: [0, 0.06, 0] });
+part(trophy, B(0.36, 0.2, 0.36), C.paper, { at: [0, 0.22, 0] });
+part(trophy, new T.CylinderGeometry(0.06, 0.06, 0.25, 12), C.coal, { at: [0, 0.445, 0], round: true });
+const prize = part(trophy, new T.CylinderGeometry(0.3, 0.14, 0.42, 24), C.lime, { at: [0, 0.78, 0], round: true });
+for (const x of [-0.3, 0.3]) part(trophy, new T.TorusGeometry(0.11, 0.035, 8, 16, Math.PI), C.lime, { at: [x, 0.82, 0], rot: [0, 0, x < 0 ? Math.PI / 2 : -Math.PI / 2], round: true });
+
 // mug: Contact
 const mug = group([0.7, TOP, -0.6]);
 const cup = part(mug, new T.CylinderGeometry(0.28, 0.25, 0.55, 24), C.lime, { at: [0, 0.275, 0], round: true });
@@ -162,6 +170,7 @@ return {
   hint: 'Tip: click things on the desk', spin, float: coin,
   items: [
     { g: laptop, accent: screen, href: '#projects', label: 'Projects', tipY: 1.5 },
+    { g: trophy, accent: prize, href: '#experience', label: 'Experience', tipY: 1.2 },
     { g: board, accent: panel, href: '#delivery', label: 'Delivery', tipY: 3.1 },
     { g: crates, accent: crate, href: '#skills', label: 'Skills', tipY: 3.1 },
     { g: mug, accent: cup, href: '#contact', label: 'Contact', tipY: 0.9 },

@@ -438,9 +438,8 @@ footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% -
   font-family:var(--f-mono);font-size:12px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--coal);color:var(--paper);box-shadow:3px 3px 0 var(--blue)}
 .d3-hint{position:absolute;right:24px;bottom:16px;font-family:var(--f-mono);font-size:12px;opacity:0;transition:opacity .8s ease .9s}
 .hero.is-3d .d3-hint{opacity:1}
-@media (max-width:880px){.d3{width:100%;height:190px}.d3-hint{display:none}}
-/* the products hero has less top padding on small screens, so make room for its podium */
-@media (max-width:880px){.hero.phero.is-3d .hero-inner{padding-top:200px}}
+/* on small screens the scene sits above the text, as tall as the screen allows */
+@media (max-width:880px){.d3{width:100%;height:min(320px,42svh)}.d3-hint{display:none}.hero.is-3d .hero-inner{padding-top:calc(min(320px,42svh) + 8px)}}
 @media (prefers-reduced-motion:reduce){.d3,.d3-hint{transition:none}}
 
 /* cards tilt toward the mouse (set by index.html only for a mouse and without reduced motion) */
@@ -507,6 +506,8 @@ footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% -
 .wf-ctl .wf-run:hover{box-shadow:3px 3px 0 var(--paper)}
 .wf-ctl .wf-run:disabled{cursor:default;transform:none;box-shadow:none}
 .wf-ctl .wf-run:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.wf-clock{font-family:var(--f-mono);font-size:10.5px;font-weight:600;min-width:3ch;text-align:center;padding:2px 6px;border-radius:6px;background:var(--coal);color:var(--lime);font-variant-numeric:tabular-nums}
+.wf-clock.low{color:var(--paper);background:var(--blue)}
 .wf-live{font-family:var(--f-mono);font-size:11.5px;min-width:0}
 @media (prefers-reduced-motion:reduce){.wf-st.ask button:hover{transform:none}}
 

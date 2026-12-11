@@ -276,7 +276,7 @@ nav ul a.here{color:var(--ink);font-weight:500}
   if(wf){
     var rows=[].slice.call(wf.querySelectorAll('.wf-row')), sts=rows.map(function(r){return r.querySelector('.wf-st')});
     var finals=sts.map(function(x){return x.textContent}), names=rows.map(function(r){return r.querySelector('b').textContent});
-    var run=wf.querySelector('.wf-run'), live=wf.querySelector('.wf-live'), timer, STEP=reduce?300:650, TEST=3;
+    var run=wf.querySelector('.wf-run'), live=wf.querySelector('.wf-live'), timer, tick, STEP=reduce?300:650, TEST=3;
     function set(i,state,text){ rows[i].classList.remove('queued','running'); if(state) rows[i].classList.add(state); sts[i].textContent=text; }
     function step(i,retried){
       if(i===rows.length){ run.disabled=false; run.textContent='Run again'; live.textContent='Shipped. The release is live.'; return; }
@@ -289,13 +289,19 @@ nav ul a.here{color:var(--ink);font-weight:500}
     }
     function ask(i){
       set(i,'running',''); sts[i].classList.add('ask');
-      var ok=document.createElement('button'), no=document.createElement('button');
+      var ok=document.createElement('button'), no=document.createElement('button'), clock=document.createElement('span'), left=24;
       ok.type=no.type='button'; ok.textContent='Approve'; no.textContent='Reject';
-      sts[i].append(ok,no); live.textContent='Your call: '+names[i].toLowerCase()+'?';
+      // a 24-second shot clock, for fun only: running out never decides for the visitor
+      clock.className='wf-clock'; clock.textContent=left; clock.setAttribute('aria-hidden','true');
+      tick=setInterval(function(){
+        clock.textContent=--left; if(left<=5) clock.classList.add('low');
+        if(!left){ clearInterval(tick); live.textContent='Shot clock violation. Still your call.'; }
+      },1000);
+      sts[i].append(clock,ok,no); live.textContent='Your call: '+names[i].toLowerCase()+'?';
       ok.focus({preventScroll:true});
-      ok.addEventListener('click',function(){ sts[i].classList.remove('ask'); set(i,null,finals[i]); wf.focus({preventScroll:true}); step(i+1,false); });
+      ok.addEventListener('click',function(){ clearInterval(tick); sts[i].classList.remove('ask'); set(i,null,finals[i]); wf.focus({preventScroll:true}); step(i+1,false); });
       no.addEventListener('click',function(){
-        sts[i].classList.remove('ask');
+        clearInterval(tick); sts[i].classList.remove('ask');
         var from=i===1?0:2; // a rejected plan is replanned; a rejected release goes back to build
         for(var j=from;j<=i;j++) set(j,'queued','queued');
         sts[i].textContent='rejected'; live.textContent='Rejected. Back to '+names[from].toLowerCase()+'.';
@@ -303,7 +309,7 @@ nav ul a.here{color:var(--ink);font-weight:500}
       });
     }
     run.addEventListener('click',function(){
-      clearTimeout(timer); wf.classList.add('go');
+      clearTimeout(timer); clearInterval(tick); wf.classList.add('go');
       rows.forEach(function(r,i){ sts[i].classList.remove('ask'); set(i,'queued','queued'); });
       run.disabled=true; run.textContent='Running...'; step(0,false);
     });
