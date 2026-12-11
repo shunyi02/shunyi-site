@@ -571,6 +571,11 @@
   if(mock){ if(reduce||!('IntersectionObserver' in window)) mock.classList.add('go');
     else { var mo=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ mock.classList.add('go'); mo.disconnect(); } },{threshold:.4}); mo.observe(mock); } }
 
+  /* delivery: each step's screen fills in once it scrolls into view (at rest; live, the open step does it) */
+  var dvis=[].slice.call(document.querySelectorAll('#delivery .mo-pc__visual--lit'));
+  if(reduce||!('IntersectionObserver' in window)) dvis.forEach(function(v){ v.classList.add('go'); });
+  else { var dio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('go'); dio.unobserve(e.target); } }); },{threshold:.4}); dvis.forEach(function(v){ dio.observe(v); }); }
+
   /* 2, 3. one scroll loop: timeline, sticky bar */
   var bar=document.getElementById('topbar'), hero=document.getElementById('top');
   var tl=document.querySelector('.timeline'), jobs=[].slice.call(document.querySelectorAll('.job'));
