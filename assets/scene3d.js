@@ -82,7 +82,7 @@ part(lid, B(1.7, 1.1, 0.08), C.coal, { at: [0, 0.55, 0] });
 const screen = part(lid, B(1.5, 0.92, 0.02), C.blue, { at: [0, 0.55, 0.05] });
 
 // trophy: Experience
-const trophy = group([1.6, TOP, 0.35], -0.3);
+const trophy = group([0.4, TOP, -1.9], -0.3);
 part(trophy, B(0.5, 0.12, 0.5), C.coal, { at: [0, 0.06, 0] });
 part(trophy, B(0.36, 0.2, 0.36), C.paper, { at: [0, 0.22, 0] });
 part(trophy, new T.CylinderGeometry(0.06, 0.06, 0.25, 12), C.coal, { at: [0, 0.445, 0], round: true });
@@ -114,8 +114,8 @@ coin.add(spin);
 const face = part(spin, new T.CylinderGeometry(0.55, 0.55, 0.14, 32), C.lime, { rot: [Math.PI / 2, 0, 0], round: true });
 part(spin, B(0.12, 0.5, 0.16), C.coal);
 
-// basketball hoop at the back-left corner, turned to face the camera
-const hoop = group([-3.4, 0, -3.3], Math.PI / 4);
+// basketball hoop on the open floor left of the desk, facing the front so shots land clear of the desk
+const hoop = group([-3.5, 0, -0.4], 0);
 part(hoop, B(0.16, 3.6, 0.16), C.coal, { at: [0, 1.8, 0] });
 part(hoop, B(0.12, 0.12, 0.5), C.coal, { at: [0, 3.3, 0.25] });
 part(hoop, B(1.5, 1.0, 0.08), C.paper, { at: [0, 3.55, 0.5] });
