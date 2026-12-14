@@ -494,6 +494,7 @@ footer .privacy{flex-basis:100%;max-width:none;padding-right:max(0px,calc(100% -
 .cc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cc-art{display:grid;place-items:center;height:118px;border-radius:10px;border:2px solid var(--coal);background:var(--blue);color:var(--paper)}
 .cc-art svg{width:52px;height:52px}
+.cc-art.logo{background:var(--paper)}.cc-art.logo img{height:88%;width:auto}
 .cc-name{font-family:var(--f-display);font-size:20px;font-weight:700;line-height:1.2;margin-top:4px}
 .cc-line{font-size:15px}
 .cc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--coal);border:2px solid var(--coal);border-radius:10px;overflow:hidden}

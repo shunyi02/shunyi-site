@@ -25,7 +25,9 @@
 nav ul a.here{color:var(--ink);font-weight:500}
 .group{padding-block:88px 0}
 .soon-label{margin-top:88px}
-#surat.group{padding-top:0}
+#surat.group,#berita.group{padding-top:0}
+.berita-art{display:grid;place-items:center;background:var(--paper);border-radius:14px;box-shadow:6px 6px 0 var(--lime);padding:24px}
+.berita-art img{width:min(100%,360px);height:auto}
 .back-home{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 16px 8px 12px;border-radius:999px;background:var(--bg);box-shadow:3px 3px 0 var(--coal);transition:transform .15s}
 .back-home:hover{transform:translate(-1px,-1px)}
 .back-home svg{width:17px;height:17px;transition:transform .2s}
@@ -57,9 +59,9 @@ nav ul a.here{color:var(--ink);font-weight:500}
   </header>
 
   <section id="shipped" class="group">
-    <div class="sec-label"><div><div class="label">Shipped</div><h2>Done and <em>running</em></h2></div><span class="count">3 products</span></div>
-    <div class="cc-collect"><span class="cc-slots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cc-count" role="status" aria-live="polite">Collected 0/3</span><span class="cc-help">Flip a card to collect it</span></div>
-    <div class="grid cards three">
+    <div class="sec-label"><div><div class="label">Shipped</div><h2>Done and <em>running</em></h2></div><span class="count">2 products</span></div>
+    <div class="cc-collect"><span class="cc-slots" aria-hidden="true"><i></i><i></i></span><span class="cc-count" role="status" aria-live="polite">Collected 0/2</span><span class="cc-help">Flip a card to collect it</span></div>
+    <div class="grid cards">
         <article class="ccard" data-tier="live">
           <div class="cc-inner">
             <button type="button" class="cc-face cc-front">
@@ -98,25 +100,6 @@ nav ul a.here{color:var(--ink);font-weight:500}
             </div>
           </div>
         </article>
-        <article class="ccard" data-tier="live" id="berita">
-          <div class="cc-inner">
-            <button type="button" class="cc-face cc-front">
-              <span class="cc-top"><span class="st shipped"><i></i>Shipped</span><span class="tag">Web app · 2026</span></span>
-              <span class="cc-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h4M7 16h4"/><path d="m13 16 2-2 1 1 2-3"/></svg></span>
-              <span class="cc-name">Berita</span>
-              <span class="cc-line">Your stocks, explained in two minutes a day.</span>
-              <span class="cc-stats"><span><b>Daily</b>News</span><span><b>Push</b>Alerts</span><span><b>Web</b>Installable</span></span>
-              <span class="cc-flip">Flip for details ↻</span>
-            </button>
-            <div class="cc-face cc-back" inert>
-              <span class="tag">Shipped · live web app</span>
-              <h3>Berita</h3>
-              <p>A reading app for the stocks you follow. Each morning it collects the news, then shows today's moves, headlines, alerts and a weekly review for your own watchlist, with push notifications for new alerts.</p>
-              <div class="pc-foot"><span class="stack">Next.js · PostgreSQL · Apps Script</span><span class="pc-links"><a class="pc-link" href="https://berita-daily.vercel.app/" target="_blank" rel="noopener">Open app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span></div>
-              <button type="button" class="mini cc-backbtn">Flip back</button>
-            </div>
-          </div>
-        </article>
     </div>
   </section>
 
@@ -141,6 +124,25 @@ nav ul a.here{color:var(--ink);font-weight:500}
     </div>
   </section>
   -->
+
+  <div class="sec-label soon-label"><div><div class="label">Live app</div><h2>Read it every <em>morning</em></h2></div></div>
+  <section id="berita" class="soon group">
+    <div class="soon-panel">
+      <div class="soon-copy">
+        <span class="soon-pill"><span class="pulse" aria-hidden="true"></span>Shipped · live</span>
+        <h2>Berita</h2>
+        <p class="soon-tag">Your stocks, explained in two minutes a day. Each morning Berita collects the news for the stocks you follow and shows what moved and why.</p>
+        <ul class="soon-feat">
+          <li>Today's moves and headlines for your own watchlist</li>
+          <li>Alerts on followed stocks, with push notifications</li>
+          <li>A weekly review and past days to look back on</li>
+          <li>Installs on your phone like an app</li>
+        </ul>
+        <div class="cta"><a class="btn primary" href="https://berita-daily.vercel.app/" target="_blank" rel="noopener">Open Berita</a></div>
+      </div>
+      <div class="berita-art"><img src="assets/berita-mark.svg" width="360" height="360" alt="Berita's logo: a gold dino reading the morning paper, its chart rising"></div>
+    </div>
+  </section>
 
   <div class="sec-label soon-label"><div><div class="label">In use</div><h2>How I <em>build</em></h2></div></div>
   <section id="agents" class="soon group">

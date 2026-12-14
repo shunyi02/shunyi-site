@@ -216,6 +216,17 @@ for (const x of [-0.17, 0.17]) part(bot, B(0.12, 0.12, 0.02), C.lime, { at: [x, 
 part(bot, B(0.06, 0.35, 0.06), C.coal, { at: [0, 1.65, 0] });
 part(bot, new T.SphereGeometry(0.1, 16, 12), C.lime, { at: [0, 1.88, 0], round: true });
 
+// beside the podium, Berita: the dino from its logo, reading the morning paper
+const dino = group([1.3, 0, 2.1], -0.3, pod);
+const dBody = part(dino, B(0.8, 1.0, 0.7), C.lime, { at: [0, 0.5, 0] });
+part(dino, B(0.8, 0.55, 0.75), C.lime, { at: [0, 1.3, 0.08] });
+for (const x of [-0.18, 0.18]) part(dino, B(0.12, 0.16, 0.02), C.coal, { at: [x, 1.38, 0.46] });
+part(dino, B(0.3, 0.3, 0.9), C.lime, { at: [0, 0.2, -0.7], rot: [0.25, 0, 0] }); // tail
+for (const [y, z] of [[1.62, -0.15], [1.1, -0.38], [0.65, -0.38]]) part(dino, new T.ConeGeometry(0.13, 0.3, 4), C.coal, { at: [0, y, z], rot: [-1.2, 0, 0] });
+part(dino, B(0.7, 0.5, 0.04), C.paper, { at: [0, 0.72, 0.4], rot: [-0.15, 0, 0] }); // the paper
+part(dino, B(0.32, 0.05, 0.02), C.blue, { at: [-0.12, 0.62, 0.44], rot: [-0.15, 0, 0.35] });
+part(dino, B(0.28, 0.05, 0.02), C.blue, { at: [0.16, 0.74, 0.43], rot: [-0.15, 0, 0.75] });
+
 // a medal spinning over first place
 const medal = group([0, 4.1, 0], 0, pod);
 const spin = new T.Group();
@@ -230,6 +241,7 @@ return {
     { g: digest, accent: env, href: '#shipped', label: 'Stock digest', tipY: 1.2 },
     { g: fyp, accent: bars[0], href: '#shipped', label: 'Advisory tool', tipY: 1.5 },
     { g: bot, accent: head, href: '#agents', label: 'Agent workflow', tipY: 2.3 },
+    { g: dino, accent: dBody, href: '#berita', label: 'Berita', tipY: 2.0 },
   ],
 };
 }
