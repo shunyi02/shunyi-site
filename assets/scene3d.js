@@ -7,7 +7,7 @@ import { LineSegments2 } from './vendor/three/LineSegments2.js';
 import { LineSegmentsGeometry } from './vendor/three/LineSegmentsGeometry.js';
 import { LineMaterial } from './vendor/three/LineMaterial.js';
 
-const C = { paper: 0xF6F4EF, coal: 0x16181D, blue: 0x2F5BFF, lime: 0xC8F031 };
+const C = { paper: 0xEDEDEF, coal: 0x121214, blue: 0x2B2B2F, lime: 0xF0591E };
 const hero = document.getElementById('top');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -252,7 +252,7 @@ for (const it of items) {
   it.y0 = it.g.position.y;
   it.lift = 0;
   it.base = it.accent.material.color.getHex();
-  it.hl = it.base === C.lime ? C.blue : C.lime; // lime things light up blue, the rest lime
+  it.hl = it.base === C.lime ? C.paper : C.lime; // orange things light up white, the rest orange
   it.g.traverse(o => { if (o.isMesh && !o.isLineSegments2) { o.userData.item = it; targets.push(o); } });
 }
 
