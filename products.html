@@ -167,6 +167,28 @@ nav ul a.here{color:var(--ink);font-weight:500}
     </div>
   </section>
 
+  <div class="sec-label soon-label"><div><div class="label">Paper trading</div><h2>Trades while I <em>sleep</em></h2></div></div>
+  <section id="trading" class="soon group">
+    <div class="soon-panel paper">
+      <div class="soon-copy">
+        <span class="soon-pill"><span class="pulse" aria-hidden="true"></span>Paper trading</span>
+        <h2>AI day-trading bot</h2>
+        <p class="soon-tag">A US day-trading bot that runs on my own PC. After the open it scans the market, has a local AI model rate each stock's news and pick entries, and a risk manager sizes every trade. It trades only in a simulated account.</p>
+        <ul class="soon-feat">
+          <li>Local Qwen3 model via Ollama, so no data leaves the PC</li>
+          <li>Paper orders only: real trading is blocked in code</li>
+          <li>Runs every weeknight on a schedule and writes a morning review</li>
+          <li>Records each session so rule changes are replay-tested first</li>
+        </ul>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span>Trading bot · One session</span></div>
+        <div class="mock-body"><div class="wf-row" style="--i:0"><span class="wf-n">01</span><span class="wf-lbl"><b>Scan</b><small>US market</small></span><span class="wf-st">top 10</span></div><div class="wf-row" style="--i:1"><span class="wf-n">02</span><span class="wf-lbl"><b>Read the news</b><small>Local AI</small></span><span class="wf-st">rated</span></div><div class="wf-row" style="--i:2"><span class="wf-n">03</span><span class="wf-lbl"><b>Pick an entry</b><small>1-minute candles</small></span><span class="wf-st">buy or wait</span></div><div class="wf-row" style="--i:3"><span class="wf-n">04</span><span class="wf-lbl"><b>Size the trade</b><small>Risk manager</small></span><span class="wf-st">stop · target</span></div><div class="wf-row" style="--i:4"><span class="wf-n">05</span><span class="wf-lbl"><b>Paper order</b><small>Simulated account</small></span><span class="wf-st">sim only</span></div><div class="wf-row" style="--i:5"><span class="wf-n">06</span><span class="wf-lbl"><b>Flat by 15:55</b><small>New York</small></span><span class="wf-st">review</span></div></div>
+        <div class="mock-foot"><span class="chip ok">paper only</span><span class="chip run">one trade at a time</span><span class="chip">local model</span></div>
+      </div>
+    </div>
+  </section>
+
   <div class="sec-label soon-label"><div><div class="label">MVP</div><h2>Ready to <em>try</em></h2></div></div>
   <section id="surat" class="soon group">
     <div class="soon-panel">
