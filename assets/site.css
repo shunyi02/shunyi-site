@@ -61,8 +61,13 @@ h2,.lines p{font-size:clamp(40px,5.4vw,88px);line-height:1;text-wrap:balance}
 .btn.main:hover{background:none;color:var(--fg)}
 .btn:active{translate:0 1px}
 .btn:disabled{opacity:.5;cursor:default}
-.play{border:0;background:none;padding:0;min-width:64px;min-height:44px;text-align:left;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.play:hover{text-decoration-thickness:2px}
+/* play or pause (play.js): a small schedule bar that fills until the next step. The fill inverts what it covers */
+.play{position:relative;isolation:isolate;will-change:transform;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:96px;height:38px;padding:0;border:1.5px solid #8A8A8A;background:var(--bg);color:var(--fg);font-size:15px;font-weight:500;line-height:1;transition:border-color .2s}
+.play:hover{border-color:var(--fg)}
+.play::after{content:"";position:absolute;inset:-5px}
+.play .fill{position:absolute;inset:0;background:#fff;mix-blend-mode:difference;transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.play .ico{width:10px;height:12px;border:solid currentColor;border-width:0 3.5px}
+.play.off .ico{border:0;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 
 /* home, the schedule. 42 months, January 2024 to June 2027 */
 [data-p=top]{gap:clamp(18px,3.2vh,34px);padding-top:calc(var(--nav) + 14px)}
@@ -75,7 +80,7 @@ h2,.lines p{font-size:clamp(40px,5.4vw,88px);line-height:1;text-wrap:balance}
 .now .m{margin-top:6px;color:var(--dim)}
 .now .d{margin-top:6px;max-width:34em}
 .chart{position:relative;margin-top:auto}
-.chart .play{position:absolute;z-index:4;left:0;top:10px}
+.chart .play{position:absolute;z-index:4;left:0;top:8px}
 .pan{overflow-x:auto;scrollbar-width:none;padding-top:22px}.pan::-webkit-scrollbar{display:none}
 .gantt{--lab:112px;position:relative;width:max(150%,1240px);padding-left:var(--lab)}
 .years{display:flex;height:34px;font-weight:500;font-size:15px}
@@ -180,7 +185,7 @@ h2,.lines p{font-size:clamp(40px,5.4vw,88px);line-height:1;text-wrap:balance}
 .shelf .lede{margin-top:20px;max-width:22em}
 .shelf canvas{display:block;width:100%;height:100%;min-height:0}
 .shelf .pic{position:relative;min-height:240px}.shelf .pic canvas{position:absolute;inset:0}
-.shelf .play{align-self:flex-start;margin-top:14px}
+.shelf .play{align-self:flex-start;margin-top:22px}
 .index{margin-top:auto;padding-top:24px}
 .index li{border-top:1px solid var(--rule)}.index li:last-child{border-bottom:1px solid var(--rule)}
 .index a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;text-decoration:none;font-size:21px;font-weight:300;letter-spacing:-.02em;transition:font-weight .35s var(--ease)}
@@ -261,7 +266,7 @@ footer p{margin-top:18px;max-width:84em}
   .name{font-size:23vw;line-height:.8}.name span{display:block}
   /* phone: lane names sit above their bars */
   .gantt{--lab:0px;width:1150px}.lane{height:63px}.lane b{width:max-content;height:18px;background:none;font-size:13px}
-  .bar{top:18px;bottom:0;padding:0 10px;font-size:15px}.pan{padding-top:30px}.chart .play{top:-8px}
+  .bar{top:18px;bottom:0;padding:0 10px;font-size:15px}.pan{padding-top:30px}.chart .play{top:-8px;height:34px}
   .now{min-height:142px;margin-top:16px}[data-p=top]{padding-bottom:16px;gap:14px}.years{height:28px}
   .fall{gap:8px}.fall li{grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:8px;padding:20px}
   .jobs summary{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:14px 0}

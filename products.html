@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <!-- the loading screen: once per visit, and not with "reduce motion" or a link to one section -->
 <script>try{if(!sessionStorage.seen&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loading');sessionStorage.seen=1}catch(e){}</script>
 </head>
@@ -41,7 +41,7 @@
     <div>
       <h1>Things I build</h1>
       <p class="lede">Side products and tools I design, build and ship on my own time.</p>
-      <button class="play" type="button">Pause</button>
+      <button class="play" type="button"><i class="ico" aria-hidden="true"></i><span class="lbl">Pause</span><i class="fill" aria-hidden="true"></i></button>
       <ol class="index">
         <li><a href="#berita">Berita <span>Shipped, live</span></a></li>
         <li><a href="#surat">Surat <span>MVP, live</span></a></li>
@@ -195,13 +195,14 @@
 </main>
 
 <script src="assets/panels.js"></script>
+<script src="assets/play.js"></script>
 <script src="assets/dots.js"></script>
-<script src="assets/loader.js"></script>
+<script src="assets/loader.js?v=2"></script>
 <script>
 (function(){
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* the shelf: the dots become whichever product is pointed at. Left alone, they go through the list */
-  var items=[].slice.call(document.querySelectorAll('.index li')), btn=document.querySelector('.play'), at=0, playing=!still;
+  var items=[].slice.call(document.querySelectorAll('.index li')), at=0;
   var picture=Dots(document.querySelector('.shelf canvas'),function(W,H,t){
     var u=Math.min(W,H)*.9, x=(W-u)/2, y=(H-u)/2, img=document.querySelector('.feature .dino-art');
     function X(a){ return x+u*a; } function Y(a){ return y+u*a; }
@@ -214,11 +215,9 @@
     return [[[1,t.shape(function(g,w,h){ if(img.complete&&img.naturalWidth) g.drawImage(img,0,0,w,h); },x,y,u,u),1]],plan,t.team(W/2,H/2,Math.min(W*.42,u*.62),u*.42,u),candles,mail,net];
   });
   function show(i){ at=i; items.forEach(function(l,j){ l.classList.toggle('on',i===j); }); picture(i); }
-  function play(on){ playing=on; btn.textContent=on?'Pause':'Play'; }
-  items.forEach(function(l,i){ ['pointerenter','focusin'].forEach(function(e){ l.addEventListener(e,function(){ play(false); show(i); }); }); });
-  btn.addEventListener('click',function(){ play(!playing); if(playing) show((at+1)%items.length); });
-  setInterval(function(){ if(playing&&!document.hidden&&scrollY<innerHeight*.4) show((at+1)%items.length); },3200);
-  play(playing); show(0);
+  var stop=Autoplay(document.querySelector('.play'),3200,function(){ return scrollY>innerHeight*.4; },function(){ show((at+1)%items.length); });
+  items.forEach(function(l,i){ ['pointerenter','focusin'].forEach(function(e){ l.addEventListener(e,function(){ stop(); show(i); }); }); });
+  show(0);
 
   /* the agent run, played: steps run in turn and stop at each gate until the visitor approves or rejects */
   var wf=document.querySelector('.wf');

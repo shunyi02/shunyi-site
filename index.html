@@ -15,9 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<!-- the loading screen: once per visit, and not with "reduce motion" or a link to one section -->
-<script>try{if(!sessionStorage.seen&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loading');sessionStorage.seen=1}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=2">
+<!-- the loading screen: every time this page opens, from the top; not with "reduce motion" or a link to one section -->
+<script>try{sessionStorage.seen=1}catch(e){}
+if((!location.hash||location.hash==='#top')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loading')</script>
 </head>
 <body>
 <div class="load" aria-hidden="true"><canvas></canvas></div>
@@ -42,7 +43,7 @@
     <p class="lede">Digital Systems Engineer in Singapore. I plan, build and deliver digital systems and AI products, from first scope to go-live.</p>
     <div class="now" aria-live="polite"><h3></h3><p class="m"></p><p class="d"></p></div>
   </div>
-  <div class="chart"><button class="play" type="button">Pause</button><div class="pan" role="group" aria-label="Career schedule, 2024 to 2027. Choose a bar to read about it.">
+  <div class="chart"><button class="play" type="button"><i class="ico" aria-hidden="true"></i><span class="lbl">Pause</span><i class="fill" aria-hidden="true"></i></button><div class="pan" role="group" aria-label="Career schedule, 2024 to 2027. Choose a bar to read about it.">
     <div class="gantt">
       <div class="years" aria-hidden="true"><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
       <div class="lane work"><b>Work</b>
@@ -193,8 +194,9 @@
 </main>
 
 <script src="assets/panels.js"></script>
+<script src="assets/play.js"></script>
 <script src="assets/dots.js"></script>
-<script src="assets/loader.js"></script>
+<script src="assets/loader.js?v=2"></script>
 <script>
 (function(){
   /* the schedule: the chosen bar fills the panel above it */
@@ -210,17 +212,12 @@
   /* the schedule plays in date order. It waits while a bar is pointed at or focused, or the section is off
      screen, and stops for good once the visitor picks a bar, swipes or presses Pause */
   var order=bars.slice().sort(function(a,b){ return a.style.getPropertyValue('--s')-b.style.getPropertyValue('--s'); });
-  var btn=document.querySelector('.play'), playing=!still;
-  function play(on){ playing=on; btn.textContent=on?'Pause':'Play'; now.setAttribute('aria-live',on?'off':'polite'); }
-  btn.addEventListener('click',function(){ play(!playing); if(playing) step(); });
-  bars.forEach(function(b){ b.addEventListener('click',function(){ play(false); show(b); }); });
-  pan.addEventListener('touchstart',function(){ play(false); },{passive:true});
-  pan.addEventListener('wheel',function(e){ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) play(false); },{passive:true});
+  var stop=Autoplay(document.querySelector('.play'),3500,function(){ return scrollY>innerHeight*.4||pan.querySelector('.bar:hover,.bar:focus-visible'); },step,
+    function(on){ now.setAttribute('aria-live',on?'off':'polite'); });
+  bars.forEach(function(b){ b.addEventListener('click',function(){ stop(); show(b); }); });
+  pan.addEventListener('touchstart',stop,{passive:true});
+  pan.addEventListener('wheel',function(e){ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) stop(); },{passive:true});
   function step(){ show(order[(order.indexOf(document.querySelector('.bar[aria-pressed=true]'))+1)%order.length]); }
-  setInterval(function(){
-    if(playing&&!document.hidden&&scrollY<innerHeight*.4&&!pan.querySelector('.bar:hover,.bar:focus-visible')) step();
-  },3500);
-  play(playing);
   show(document.querySelector('.bar[aria-pressed=true]'),true);
   var d=new Date(), t=(d.getFullYear()-2024)*12+d.getMonth()+d.getDate()/31;
   var g=document.querySelector('.gantt');

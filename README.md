@@ -12,7 +12,8 @@ products.html          One product a screen
 assets/site.css        Shared styles, black and white
 assets/panels.js       Full-screen sections: how one slides over the next, and the menu colours
 assets/dots.js         Pictures made of dots (home story, products list, 404)
-assets/loader.js       Loading screen, once per visit: dots gather into the page heading
+assets/loader.js       Loading screen: dots gather into the page heading. Home shows it every time
+assets/play.js         The play/pause button that fills up until the next step
 assets/contact.js      Email buttons (the address is never in the page)
 assets/dino.js         The footer dino
 assets/surat-form.js   Surat interest form (Tally)
@@ -43,4 +44,4 @@ python3 -m http.server 8000
 - The home schedule covers January 2024 to June 2027 (42 months). `--s` is a bar's start month, `--d` its length in months.
 - Cuti and AI agent office are commented out in `index.html` and `products.html`.
 - Animations respect the visitor's "reduce motion" setting.
-- Files in `assets` are cached for a week, so returning visitors may see an old copy after a change.
+- Files in `assets` are cached for a week, so returning visitors keep the old copy. After changing one, raise the `?v=` number on its link in each page.
