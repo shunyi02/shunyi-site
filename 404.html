@@ -2,14 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found · Ng Shun Yi</title>
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/styles.css">
-<style>.nf{min-height:80vh;display:grid;place-items:center;text-align:center}.nf h1{font-size:clamp(40px,6vw,64px)}.nf p{color:var(--muted);margin:12px 0 28px}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main class="wrap nf"><div><div class="label">404</div><h1>Page not found</h1><p>The page you're looking for doesn't exist.</p><a class="pt-go" href="/">Back to home</a></div></main>
+<nav class="nav" aria-label="Main"><a class="me" href="/">Shun Yi</a></nav>
+<main class="panel lost">
+  <canvas aria-hidden="true"></canvas>
+  <h1>Page not found</h1>
+  <p class="say">The page you're looking for doesn't exist.</p>
+  <a class="btn main" href="/">Back to home</a>
+</main>
+<script src="/assets/dots.js"></script>
+<script>
+Dots(document.querySelector('canvas'),function(W,H,t){
+  return [[[1,t.shape(function(g,w,h){
+    var s=Math.min(w/2,h*1.1); g.font='600 '+s+'px Outfit, sans-serif'; g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('404',w/2,h/2+s*.05);
+  },0,0,W,H),1]]];
+});
+</script>
 </body>
 </html>

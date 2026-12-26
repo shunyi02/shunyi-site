@@ -6,12 +6,18 @@ No build step, no dependencies. Plain HTML, CSS and JavaScript.
 ## Structure
 
 ```
-index.html          Main page
-products.html       Product details (Shipped · In progress · Coming soon)
-404.html            Not-found page
-assets/styles.css   Shared styles (light and dark theme)
-assets/favicon.svg  Site icon
-vercel.json         Vercel settings (clean URLs, asset caching)
+index.html             Home: schedule, story, delivery, work, hackathons, products, background, contact
+products.html          One product a screen
+404.html               Not-found page
+assets/site.css        Shared styles, black and white
+assets/panels.js       Full-screen sections: how one slides over the next, and the menu colours
+assets/dots.js         Pictures made of dots (home story, products list, 404)
+assets/loader.js       Loading screen, once per visit: dots gather into the page heading
+assets/contact.js      Email buttons (the address is never in the page)
+assets/dino.js         The footer dino
+assets/surat-form.js   Surat interest form (Tally)
+assets/berita-mark.svg Berita's logo, shown in grey by site.css
+vercel.json            Vercel settings (clean URLs, asset caching)
 ```
 
 ## Run locally
@@ -32,11 +38,9 @@ python3 -m http.server 8000
 
 ## Notes
 
-- Each hero shows a small 3D scene (`assets/scene3d.js`, Three.js r187 vendored in `assets/vendor/three`,
-  MIT): a desk on the home page, a product podium on the products page. Each object links to a section. It loads after the page is idle; without WebGL, or with Save-Data on,
-  the hero keeps its CSS shapes.
-- Game layer: cards tilt toward the mouse, experience checkpoints turn into diamonds, skill slots flip in.
-- Products page: product cards flip to their details, and the agent workflow panel can be played
-  (Run, then Approve or Reject at each gate).
+- Font: Outfit, from Google Fonts. Emphasis is weight, not colour.
+- Sections alternate black and white. To add one, put a `<i class="at" id="...">` marker before it and keep the order alternating.
+- The home schedule covers January 2024 to June 2027 (42 months). `--s` is a bar's start month, `--d` its length in months.
+- Cuti and AI agent office are commented out in `index.html` and `products.html`.
 - Animations respect the visitor's "reduce motion" setting.
-- To add a headshot, replace the `SY` monogram (`<span class="mark">`) with an `<img>`.
+- Files in `assets` are cached for a week, so returning visitors may see an old copy after a change.

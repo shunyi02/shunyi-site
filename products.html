@@ -4,253 +4,173 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Products · Ng Shun Yi</title>
-<meta name="description" content="Products built by Ng Shun Yi, including Surat, a project management tool now live as an MVP.">
+<meta name="description" content="Products by Ng Shun Yi: Berita, Surat, an AI agent workflow, an AI day-trading bot, a stock digest and a stock advisory tool.">
 <meta name="author" content="Ng Shun Yi">
-<meta name="theme-color" content="#161617">
+<meta name="theme-color" content="#0A0A0A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Products · Ng Shun Yi">
-<meta property="og:description" content="Products built by Ng Shun Yi, including Surat, a project management tool now live as an MVP.">
+<meta property="og:description" content="Products by Ng Shun Yi: Berita, Surat, an AI agent workflow, an AI day-trading bot, a stock digest and a stock advisory tool.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/styles.css">
-<style>
-.phero .hero-inner{padding:72px 0 64px}
-.phero h1{font-size:clamp(40px,5.6vw,60px)}
-.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
-.legend .st{text-decoration:none;color:var(--ink);background:var(--surface2);box-shadow:inset 0 0 0 2px var(--ink);transition:transform .15s ease}
-.legend .st:hover{transform:translateY(-2px)}
-nav ul a.here{color:var(--ink);font-weight:500}
-.group{padding-block:88px 0}
-.soon-label{margin-top:88px}
-#surat.group,#berita.group{padding-top:0}
-.berita-art{display:grid;place-items:center;background:var(--paper);border-radius:14px;box-shadow:0 0 0 transparent;padding:24px}
-.berita-art img{width:min(100%,360px);height:auto}
-.back-home{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 16px 8px 12px;border-radius:999px;background:var(--bg);box-shadow:0 0 0 transparent;transition:transform .15s}
-.back-home:hover{transform:translate(-1px,-1px)}
-.back-home svg{width:17px;height:17px;transition:transform .2s}
-.back-home:hover svg{transform:translateX(-3px)}
-.back{font-size:14.5px;text-decoration:none;font-weight:500}
-.contact{padding-bottom:96px}
-@media (max-width:880px){.phero .hero-inner{padding:48px 28px}.group{padding-block:64px 0}.soon-label{margin-top:64px}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<!-- the loading screen: once per visit, and not with "reduce motion" or a link to one section -->
+<script>try{if(!sessionStorage.seen&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loading');sessionStorage.seen=1}catch(e){}</script>
 </head>
 <body>
-<div class="wrap">
-  <nav aria-label="Main">
-    <a class="back-home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to home</a>
-    <span class="brand"><span class="mark" aria-hidden="true">SY</span>Ng Shun Yi</span>
-  </nav>
+<div class="load" aria-hidden="true"><canvas></canvas></div>
+<a class="skip" href="#berita">Skip to the products</a>
+<nav class="nav" aria-label="Main">
+  <a class="me" href="index.html">Shun Yi</a>
+  <ul>
+    <li class="wide"><a href="index.html#delivery">Delivery</a></li>
+    <li><a href="index.html#work">Work</a></li>
+    <li class="wide"><a href="index.html#hackathons">Hackathons</a></li>
+    <li><a href="products.html" aria-current="page">Products</a></li>
+    <li class="wide"><a href="index.html#background">Background</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-  <header class="hero phero" id="top" data-scene="podium">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <div class="label">Products</div>
-        <h1>Things I <em>build</em></h1>
-        <p class="role">Side products and tools I design, build and ship on my own time.</p>
-        <div class="legend">
-          <a class="st shipped" href="#shipped"><i></i>3 shipped</a>
-          <a class="st wip" href="#surat"><i></i>1 MVP live</a>
-        </div>
-      </div>
+<main>
+<i class="at" id="top"></i>
+<section class="panel" data-p="shelf">
+  <div class="shelf">
+    <div>
+      <h1>Things I build</h1>
+      <p class="lede">Side products and tools I design, build and ship on my own time.</p>
+      <button class="play" type="button">Pause</button>
+      <ol class="index">
+        <li><a href="#berita">Berita <span>Shipped, live</span></a></li>
+        <li><a href="#surat">Surat <span>MVP, live</span></a></li>
+        <li><a href="#agents">AI agent workflow <span>In daily use</span></a></li>
+        <li><a href="#trading">AI day-trading bot <span>Paper trading</span></a></li>
+        <li><a href="#shipped">Daily stock digest <span>Shipped</span></a></li>
+        <li><a href="#shipped">Stock advisory tool <span>Shipped</span></a></li>
+      </ol>
     </div>
-  </header>
+    <div class="pic"><canvas aria-hidden="true"></canvas></div>
+  </div>
+</section>
 
-  <section id="shipped" class="group">
-    <div class="sec-label"><div><div class="label">Shipped</div><h2>Done and <em>running</em></h2></div><span class="count">2 products</span></div>
-    <div class="cc-collect"><span class="cc-slots" aria-hidden="true"><i></i><i></i></span><span class="cc-count" role="status" aria-live="polite">Collected 0/2</span><span class="cc-help">Flip a card to collect it</span></div>
-    <div class="grid cards">
-        <article class="ccard" data-tier="live">
-          <div class="cc-inner">
-            <button type="button" class="cc-face cc-front">
-              <span class="cc-top"><span class="st shipped"><i></i>Shipped</span><span class="tag">Live tool · 2026</span></span>
-              <span class="cc-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-              <span class="cc-name">Daily stock digest</span>
-              <span class="cc-line">A morning market email, summarised by Claude.</span>
-              <span class="cc-stats"><span><b>Daily</b>Delivery</span><span><b>3</b>Markets</span><span><b>Claude</b>Summaries</span></span>
-              <span class="cc-flip">Flip for details ↻</span>
-            </button>
-            <div class="cc-face cc-back" inert>
-              <span class="tag">Shipped · migrating to Apps Script</span>
-              <h3>Daily stock digest</h3>
-              <p>An automated morning email covering US, Malaysian and Singapore markets. It pulls prices from Yahoo Finance and headlines from Google News, then has Claude write a short summary.</p>
-              <div class="pc-foot"><span class="stack">Python · Google Apps Script · Claude API</span><span class="pc-links"><a class="pc-link" href="https://github.com/shunyi02" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span></div>
-              <button type="button" class="mini cc-backbtn">Flip back</button>
-            </div>
-          </div>
-        </article>
-        <article class="ccard" data-tier="fyp">
-          <div class="cc-inner">
-            <button type="button" class="cc-face cc-front">
-              <span class="cc-top"><span class="st shipped"><i></i>Shipped</span><span class="tag">Final year project · 2024</span></span>
-              <span class="cc-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span>
-              <span class="cc-name">Malaysia stock equity advisory tool</span>
-              <span class="cc-line">Neural-network forecasts and advice for Malaysian stocks.</span>
-              <span class="cc-stats"><span><b>Neural net</b>Model</span><span><b>3</b>Activations</span><span><b>Flask</b>Web app</span></span>
-              <span class="cc-flip">Flip for details ↻</span>
-            </button>
-            <div class="cc-face cc-back" inert>
-              <span class="tag">Shipped · final year project</span>
-              <h3>Malaysia stock equity advisory tool</h3>
-              <p>A web application with a neural network model that forecasts Malaysian stock prices and gives investment recommendations. The model work compares ReLU, Sigmoid and Tanh networks across training runs.</p>
-              <div class="pc-foot"><span class="stack">Neural networks · Python · Flask</span><span class="pc-links"><a class="pc-link" href="https://github.com/shunyi02/Malaysia-Stock-Market-Advisory-Tool" target="_blank" rel="noopener">Web app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pc-link" href="https://github.com/shunyi02/Malaysia-Stock-Market-Prediction-Model-with-Neural-Network-Method" target="_blank" rel="noopener">Model <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span></div>
-              <button type="button" class="mini cc-backbtn">Flip back</button>
-            </div>
-          </div>
-        </article>
+<i class="at" id="berita"></i>
+<section class="panel light" data-p="berita">
+  <div class="feature">
+    <div>
+      <h2>Berita</h2>
+      <p class="st">Shipped, live</p>
+      <p class="say">Your stocks, explained in two minutes a day. Each morning Berita collects the news for the stocks you follow and shows what moved and why.</p>
+      <ul class="pts"><li>Today's moves and headlines for your own watchlist</li><li>Alerts on followed stocks, with push notifications</li><li>A weekly review and past days to look back on</li><li>Installs on your phone like an app</li></ul>
+      <a class="btn main" href="https://berita-daily.vercel.app/" target="_blank" rel="noopener">Open Berita</a>
     </div>
-  </section>
+    <img class="dino-art" src="assets/berita-mark.svg" width="560" height="560" alt="Berita's logo: a dino reading the morning paper, its chart rising">
+  </div>
+</section>
 
-  <!-- hidden for now: the In progress section with Cuti and AI agent office (uncomment to show again)
-  <section id="in-progress" class="group">
-    <div class="sec-label"><div><div class="label">In progress</div><h2>Currently <em>building</em></h2></div><span class="count">2 products</span></div>
-    <div class="grid">
-        <article class="proj pcard">
-          <div class="proj-top"><span class="st wip"><i></i>In progress</span><span class="tag">Personal · 2026</span></div>
-          <h3>Cuti</h3>
-          <p>A trip planner for groups: one shared itinerary and one shared expense ledger, built for anything from a weekend for two to a 15-person trip that splits into sub-groups on some days.</p>
-          <ul class="points"><li>Day-by-day itinerary with route map and weather</li><li>Sub-groups drawn as their own route lines</li><li>Expense splitting with receipts, tax and settle-up</li><li>Budget reports with PDF and CSV export</li></ul>
-          <div class="pc-foot"><span class="stack">NestJS · Prisma · PostgreSQL · React · Expo</span><a class="pc-link" href="https://github.com/shunyi02/TravelPlanner" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-        </article>
-        <article class="proj pcard">
-          <div class="proj-top"><span class="st wip"><i></i>In progress</span><span class="tag">Personal · 2026</span></div>
-          <h3>AI agent office</h3>
-          <p>A virtual office of role-based AI agents (engineer, PM, QA, data analyst) organized into departments. Agents hold meetings, and the whole office is shown in an interactive 3D view.</p>
-          <ul class="points"><li>Role-based agents grouped into departments</li><li>Agent meetings to plan and review work</li><li>3D office view of who is doing what</li><li>Built as a testbed for multi-agent workflows</li></ul>
-          <div class="pc-foot"><span class="stack">Multi-agent · LLMs · 3D web</span><a class="pc-link" href="https://github.com/shunyi02" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-        </article>
+<i class="at" id="surat"></i>
+<section class="panel" data-p="surat">
+  <div class="feature">
+    <div>
+      <h2>Surat</h2>
+      <p class="st">MVP, live</p>
+      <p class="say">A project management tool shaped by how I plan and deliver projects. The MVP is live and ready to use. Register your interest and I'll get in touch.</p>
+      <ul class="pts"><li>Plan projects on a timeline with milestones</li><li>Track tasks and progress in one place</li><li>Keep stakeholders aligned without extra meetings</li></ul>
+      <!-- data-tally is the Tally form ID (the part after tally.so/r/) -->
+      <a class="btn main" id="surat-interest" data-tally="RWd15d" href="https://tally.so/r/RWd15d" target="_blank" rel="noopener">Register interest in Surat</a>
     </div>
-  </section>
-  -->
+    <div class="plan" aria-hidden="true"><span class="done" style="--x:0%;--w:34%">Plan</span><span class="done" style="--x:12%;--w:38%">Requirements</span><span style="--x:28%;--w:44%">Design and build</span><span style="--x:58%;--w:26%">Test</span><span style="--x:76%;--w:24%">Deploy</span></div>
+  </div>
+</section>
 
-  <div class="sec-label soon-label"><div><div class="label">Live app</div><h2>Read it every <em>morning</em></h2></div></div>
-  <section id="berita" class="soon group">
-    <div class="soon-panel">
-      <div class="soon-copy">
-        <span class="soon-pill"><span class="pulse" aria-hidden="true"></span>Shipped · live</span>
-        <h2>Berita</h2>
-        <p class="soon-tag">Your stocks, explained in two minutes a day. Each morning Berita collects the news for the stocks you follow and shows what moved and why.</p>
-        <ul class="soon-feat">
-          <li>Today's moves and headlines for your own watchlist</li>
-          <li>Alerts on followed stocks, with push notifications</li>
-          <li>A weekly review and past days to look back on</li>
-          <li>Installs on your phone like an app</li>
-        </ul>
-        <div class="cta"><a class="btn primary" href="https://berita-daily.vercel.app/" target="_blank" rel="noopener">Open Berita</a></div>
-      </div>
-      <div class="berita-art"><img src="assets/berita-mark.svg" width="360" height="360" alt="Berita's logo: a gold dino reading the morning paper, its chart rising"></div>
+<i class="at" id="agents"></i>
+<section class="panel light" data-p="agents">
+  <div class="feature">
+    <div>
+      <h2 class="long">AI agent delivery workflow</h2>
+      <p class="st">In daily use</p>
+      <p class="say">A small team of AI agents that each own one job (plan, build, test, audit, security), with a person approving at every gate. The rules live in one project file, so it works on any codebase.</p>
+      <ul class="pts"><li>Bigger tasks get more reviewers: small, medium or large</li><li>Checked by agents that didn't write the code</li><li>Stops after two failed fixes and asks instead of guessing</li><li>Keeps decisions and dead ends for the next session</li></ul>
     </div>
-  </section>
-
-  <div class="sec-label soon-label"><div><div class="label">In use</div><h2>How I <em>build</em></h2></div></div>
-  <section id="agents" class="soon group">
-    <div class="soon-panel paper">
-      <div class="soon-copy">
-        <span class="soon-pill"><span class="pulse" aria-hidden="true"></span>In daily use</span>
-        <h2>AI agent delivery workflow</h2>
-        <p class="soon-tag">A small team of AI agents that each own one job (plan, build, test, audit, security), with a person approving at every gate. The rules live in one project file, so it works on any codebase.</p>
-        <ul class="soon-feat">
-          <li>Bigger tasks get more reviewers: small, medium or large</li>
-          <li>Checked by agents that didn't write the code</li>
-          <li>Stops after two failed fixes and asks instead of guessing</li>
-          <li>Keeps decisions and dead ends for the next session</li>
-        </ul>
+    <div class="wf" tabindex="-1" role="group" aria-label="Agent run you can play: plan, you approve the plan, build, test with one retry, audit, security, you approve the release, ship">
+      <div>
+          <div class="wf-row"><span class="wf-n">01</span><span class="wf-lbl"><b>Plan</b><small>Planner</small></span><span class="wf-st">done</span></div>
+          <div class="wf-row gate"><span class="wf-n">02</span><span class="wf-lbl"><b>Approve the plan</b><small>You</small></span><span class="wf-st">approved</span></div>
+          <div class="wf-row"><span class="wf-n">03</span><span class="wf-lbl"><b>Build</b><small>Builder</small></span><span class="wf-st">done</span></div>
+          <div class="wf-row"><span class="wf-n">04</span><span class="wf-lbl"><b>Test</b><small>Tester</small></span><span class="wf-st">1 retry</span></div>
+          <div class="wf-row"><span class="wf-n">05</span><span class="wf-lbl"><b>Audit</b><small>Auditor</small></span><span class="wf-st">clear</span></div>
+          <div class="wf-row"><span class="wf-n">06</span><span class="wf-lbl"><b>Security</b><small>Security</small></span><span class="wf-st">clear</span></div>
+          <div class="wf-row gate"><span class="wf-n">07</span><span class="wf-lbl"><b>Approve release</b><small>You</small></span><span class="wf-st">approved</span></div>
+          <div class="wf-row"><span class="wf-n">08</span><span class="wf-lbl"><b>Ship</b></span><span class="wf-st">live</span></div>
       </div>
-      <div class="mock wf" tabindex="-1" role="group" aria-label="Agent run you can play: plan, you approve the plan, build, test with one retry, audit, security, you approve the release, ship">
-        <div class="mock-bar"><i></i><i></i><i></i><span>Agent run · Medium task</span></div>
-        <div class="mock-body"><div class="wf-row" style="--i:0"><span class="wf-n">01</span><span class="wf-lbl"><b>Plan</b><small>Planner</small></span><span class="wf-st">done</span></div><div class="wf-row gate" style="--i:1"><span class="wf-n">02</span><span class="wf-lbl"><b>Approve the plan</b><small>You</small></span><span class="wf-st">approved</span></div><div class="wf-row" style="--i:2"><span class="wf-n">03</span><span class="wf-lbl"><b>Build</b><small>Builder</small></span><span class="wf-st">done</span></div><div class="wf-row" style="--i:3"><span class="wf-n">04</span><span class="wf-lbl"><b>Test</b><small>Tester</small></span><span class="wf-st">1 retry</span></div><div class="wf-row" style="--i:4"><span class="wf-n">05</span><span class="wf-lbl"><b>Audit</b><small>Auditor</small></span><span class="wf-st">clear</span></div><div class="wf-row" style="--i:5"><span class="wf-n">06</span><span class="wf-lbl"><b>Security</b><small>Security</small></span><span class="wf-st">clear</span></div><div class="wf-row gate" style="--i:6"><span class="wf-n">07</span><span class="wf-lbl"><b>Approve release</b><small>You</small></span><span class="wf-st">approved</span></div><div class="wf-row" style="--i:7"><span class="wf-n">08</span><span class="wf-lbl"><b>Ship</b></span><span class="wf-st">live</span></div></div>
-        <div class="wf-ctl"><button type="button" class="mini wf-run">Run it yourself</button><span class="wf-live" role="status" aria-live="polite">Press run, then approve each gate.</span></div>
-        <div class="mock-foot"><span class="chip ok">2 human gates</span><span class="chip run">4 separate checks</span><span class="chip">stop after 2 failed fixes</span></div>
-      </div>
+      <div class="wf-ctl"><button type="button" class="btn main wf-run">Run it yourself</button><span class="wf-live" role="status" aria-live="polite">Press run, then approve each gate.</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <div class="sec-label soon-label"><div><div class="label">Paper trading</div><h2>Trades while I <em>sleep</em></h2></div></div>
-  <section id="trading" class="soon group">
-    <div class="soon-panel paper">
-      <div class="soon-copy">
-        <span class="soon-pill"><span class="pulse" aria-hidden="true"></span>Paper trading</span>
-        <h2>AI day-trading bot</h2>
-        <p class="soon-tag">A US day-trading bot that runs on my own PC. After the open it scans the market, has a local AI model rate each stock's news and pick entries, and a risk manager sizes every trade. It trades only in a simulated account.</p>
-        <ul class="soon-feat">
-          <li>Local Qwen3 model via Ollama, so no data leaves the PC</li>
-          <li>Paper orders only: real trading is blocked in code</li>
-          <li>Runs every weeknight on a schedule and writes a morning review</li>
-          <li>Records each session so rule changes are replay-tested first</li>
-        </ul>
-      </div>
-      <div class="mock" aria-hidden="true">
-        <div class="mock-bar"><i></i><i></i><i></i><span>Trading bot · One session</span></div>
-        <div class="mock-body"><div class="wf-row" style="--i:0"><span class="wf-n">01</span><span class="wf-lbl"><b>Scan</b><small>US market</small></span><span class="wf-st">top 10</span></div><div class="wf-row" style="--i:1"><span class="wf-n">02</span><span class="wf-lbl"><b>Read the news</b><small>Local AI</small></span><span class="wf-st">rated</span></div><div class="wf-row" style="--i:2"><span class="wf-n">03</span><span class="wf-lbl"><b>Pick an entry</b><small>1-min</small></span><span class="wf-st">buy/wait</span></div><div class="wf-row" style="--i:3"><span class="wf-n">04</span><span class="wf-lbl"><b>Size the trade</b><small>Risk</small></span><span class="wf-st">sized</span></div><div class="wf-row" style="--i:4"><span class="wf-n">05</span><span class="wf-lbl"><b>Paper order</b><small>Sim</small></span><span class="wf-st">sim only</span></div><div class="wf-row" style="--i:5"><span class="wf-n">06</span><span class="wf-lbl"><b>Flat by 15:55</b><small>New York</small></span><span class="wf-st">review</span></div></div>
-        <div class="mock-foot"><span class="chip ok">paper only</span><span class="chip run">one trade at a time</span><span class="chip">local model</span></div>
-      </div>
+<i class="at" id="trading"></i>
+<section class="panel" data-p="trading">
+  <div class="feature">
+    <div>
+      <h2 class="long">AI day-trading bot</h2>
+      <p class="st">Paper trading</p>
+      <p class="say">A US day-trading bot that runs on my own PC. After the open it scans the market, has a local AI model rate each stock's news and pick entries, and a risk manager sizes every trade. It trades only in a simulated account.</p>
+      <ul class="pts"><li>Local Qwen3 model via Ollama, so no data leaves the PC</li><li>Paper orders only: real trading is blocked in code</li><li>Runs every weeknight on a schedule and writes a morning review</li><li>Records each session so rule changes are replay-tested first</li></ul>
     </div>
-  </section>
+    <ol class="steps" aria-label="One trading session">
+      <li class="wf-row"><span class="wf-n">01</span><span class="wf-lbl"><b>Scan</b><small>US market</small></span><span class="wf-st">top 10</span></li>
+      <li class="wf-row"><span class="wf-n">02</span><span class="wf-lbl"><b>Read the news</b><small>Local AI</small></span><span class="wf-st">rated</span></li>
+      <li class="wf-row"><span class="wf-n">03</span><span class="wf-lbl"><b>Pick an entry</b><small>1-min</small></span><span class="wf-st">buy/wait</span></li>
+      <li class="wf-row"><span class="wf-n">04</span><span class="wf-lbl"><b>Size the trade</b><small>Risk</small></span><span class="wf-st">sized</span></li>
+      <li class="wf-row"><span class="wf-n">05</span><span class="wf-lbl"><b>Paper order</b><small>Sim</small></span><span class="wf-st">sim only</span></li>
+      <li class="wf-row"><span class="wf-n">06</span><span class="wf-lbl"><b>Flat by 15:55</b><small>New York</small></span><span class="wf-st">review</span></li>
+    </ol>
+  </div>
+</section>
 
-  <div class="sec-label soon-label"><div><div class="label">MVP</div><h2>Ready to <em>try</em></h2></div></div>
-  <section id="surat" class="soon group">
-    <div class="soon-panel">
-      <div class="soon-copy">
-        <span class="soon-pill"><span class="pulse" aria-hidden="true"></span>MVP · live</span>
-        <h2>Surat</h2>
-        <p class="soon-tag">A project management tool shaped by how I plan and deliver projects. The MVP is live and ready to use. Register your interest and I'll get in touch.</p>
-        <ul class="soon-feat">
-          <li>Plan projects on a timeline with milestones</li>
-          <li>Track tasks and progress in one place</li>
-          <li>Keep stakeholders aligned without extra meetings</li>
-        </ul>
-        <div class="cta"><!-- Paste your Tally form ID into data-tally (the part after tally.so/r/). Empty = plain email link. -->
-          <a class="btn primary" id="surat-interest" data-tally="RWd15d" href="https://tally.so/r/RWd15d" target="_blank" rel="noopener">Register interest in Surat</a></div>
-      </div>
-      <div class="mock" aria-hidden="true">
-        <div class="mock-bar"><i></i><i></i><i></i><span>Surat · Project timeline</span></div>
-        <div class="mock-body">
-          <div class="g-head"><span></span><span class="g-weeks"><b>W1</b><b>W4</b><b>W8</b><b>W12</b><b>W16</b></span></div>
-          <div class="g-row"><span class="g-lbl">Plan</span><span class="g-track"><span class="g-bar done" style="--x:0%;--w:18%;--i:0"></span></span></div><div class="g-row"><span class="g-lbl">Requirements</span><span class="g-track"><span class="g-bar done" style="--x:12%;--w:22%;--i:1"></span></span></div><div class="g-row"><span class="g-lbl">Design &amp; build</span><span class="g-track"><span class="g-bar" style="--x:28%;--w:36%;--i:2"></span></span></div><div class="g-row"><span class="g-lbl">Test</span><span class="g-track"><span class="g-bar" style="--x:58%;--w:20%;--i:3"></span></span></div><div class="g-row"><span class="g-lbl">Deploy</span><span class="g-track"><span class="g-bar" style="--x:76%;--w:16%;--i:4"></span></span></div>
-          <span class="g-today"></span>
-        </div>
-        <div class="mock-foot"><span class="chip ok">2 done</span><span class="chip run">1 in progress</span><span class="chip">2 upcoming</span></div>
-      </div>
+<i class="at" id="shipped"></i>
+<section class="panel light" data-p="shipped">
+  <h2>Also shipped</h2>
+  <ul class="hack">
+    <li><h3 class="place long">Daily stock digest</h3><div><p class="e">Shipped in 2026, migrating to Apps Script</p>
+      <p class="t">An automated morning email covering US, Malaysian and Singapore markets. It pulls prices from Yahoo Finance and headlines from Google News, then has Claude write a short summary.</p>
+      <p class="s"><span>Python, Google Apps Script, Claude API</span><a href="https://github.com/shunyi02" target="_blank" rel="noopener">GitHub profile</a></p></div></li>
+    <li><h3 class="place long">Malaysia stock equity advisory tool</h3><div><p class="e">Final year project, 2024</p>
+      <p class="t">A web application with a neural network model that forecasts Malaysian stock prices and gives investment recommendations. The model work compares ReLU, Sigmoid and Tanh networks across training runs.</p>
+      <p class="s"><span>Neural networks, Python, Flask</span><a href="https://github.com/shunyi02/Malaysia-Stock-Market-Advisory-Tool" target="_blank" rel="noopener">Code on GitHub</a></p></div></li>
+  </ul>
+</section>
+
+<!-- hidden for now: Cuti and AI agent office (uncomment to show again, and make the section above it black or this one "light" so they still alternate)
+<i class="at" id="in-progress"></i>
+<section class="panel" data-p="in-progress">
+  <h2>In progress</h2>
+  <ul class="hack">
+    <li><h3 class="place long">Cuti</h3><div><p class="e">Personal, 2026</p>
+      <p class="t">A trip planner for groups: one shared itinerary and one shared expense ledger, built for anything from a weekend for two to a 15-person trip that splits into sub-groups on some days.</p>
+      <p class="s"><span>NestJS, Prisma, PostgreSQL, React, Expo</span><a href="https://github.com/shunyi02/TravelPlanner" target="_blank" rel="noopener">Code on GitHub</a></p></div></li>
+    <li><h3 class="place long">AI agent office</h3><div><p class="e">Personal, 2026</p>
+      <p class="t">A virtual office of role-based AI agents (engineer, PM, QA, data analyst) organized into departments. Agents hold meetings, and the whole office is shown in an interactive 3D view.</p>
+      <p class="s"><span>Multi-agent, LLMs, 3D web</span><a href="https://github.com/shunyi02" target="_blank" rel="noopener">GitHub profile</a></p></div></li>
+  </ul>
+</section>
+-->
+
+<i class="at" id="contact"></i>
+<section class="panel" data-p="contact">
+  <h2 class="big"><span>Write</span> <span>to me</span></h2>
+  <p class="say">I’m open to conversations about AI, automation and digital products. Email or LinkedIn reaches me quickest.</p>
+  <div class="link-card">
+    <div class="acts">
+      <!-- the address is kept reversed in two parts and joined only on click (assets/contact.js) -->
+      <button class="btn main mail" type="button" data-a="20iynuhsn" data-b="moc.liamg">Send email</button>
+      <button class="btn copy" type="button" data-a="20iynuhsn" data-b="moc.liamg">Copy address</button>
+      <a class="btn" href="https://www.linkedin.com/in/shun-yi-ng/" target="_blank" rel="noopener">Open LinkedIn</a>
+      <a class="btn" href="https://github.com/shunyi02" target="_blank" rel="noopener">Open GitHub</a>
     </div>
-  </section>
-
-  <section id="contact" class="contact group">
-    <div class="sec-label"><div><div class="label">Contact</div><h2>Let's <em>connect</em></h2></div></div>
-      <div class="links">
-        <div class="link-card">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
-          <div class="lc-body">
-            <span class="label">Email</span>
-            <span class="v">Write to me directly</span>
-          </div>
-          <div class="lc-actions">
-            <!-- the address is kept reversed in two parts and joined only on click (assets/contact.js) -->
-            <button class="mini primary mail" type="button" data-a="20iynuhsn" data-b="moc.liamg">Send email</button>
-            <button class="mini copy" type="button" data-a="20iynuhsn" data-b="moc.liamg">Copy address</button>
-          </div>
-        </div>
-        <a class="link-card go" href="https://www.linkedin.com/in/shun-yi-ng/" target="_blank" rel="noopener">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.4V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg></span>
-          <div class="lc-body">
-            <span class="label">LinkedIn</span>
-            <span class="v">in/shun-yi-ng</span>
-          </div>
-          <span class="lc-foot">View profile <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-        <a class="link-card go" href="https://github.com/shunyi02" target="_blank" rel="noopener">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span>
-          <div class="lc-body">
-            <span class="label">GitHub</span>
-            <span class="v">shunyi02</span>
-          </div>
-          <span class="lc-foot">View repositories <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-      </div>
-
-  </section>
-
+    <p class="v" aria-live="polite"></p>
+  </div>
   <footer>
     <div class="dino-track">
       <span class="hoop" aria-hidden="true"><i class="post"></i><i class="arm"></i><i class="board"></i><i class="net"></i><i class="rim"></i></span>
@@ -268,58 +188,44 @@ nav ul a.here{color:var(--ink);font-weight:500}
         </svg>
       </button>
     </div>
-    <span>© 2026 Ng Shun Yi</span>
-    <span class="m">Singapore · UTC+8</span>
-    <p class="privacy"><b>Privacy:</b> this site sets no cookies and runs no analytics or tracking. Fonts load from Google Fonts, and the host, Vercel, keeps standard server logs. The Surat interest form is run by Tally and only loads when you open it: what you enter there is stored with Tally and only used to contact you about Surat. If you email me, I only use your address to reply.</p>
+    <p>© 2026 Ng Shun Yi, Singapore</p>
+    <p><b>Privacy:</b> this site sets no cookies and runs no analytics or tracking. Fonts load from Google Fonts, and the host, Vercel, keeps standard server logs. The Surat interest form is run by Tally and only loads when you open it: what you enter there is stored with Tally and only used to contact you about Surat. If you email me, I only use your address to reply.</p>
   </footer>
-</div>
+</section>
+</main>
+
+<script src="assets/panels.js"></script>
+<script src="assets/dots.js"></script>
+<script src="assets/loader.js"></script>
 <script>
 (function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if(!reduce) document.documentElement.classList.add('js');
-  /* cards tilt toward the mouse in 3D (mouse only, not with reduced motion) */
-  if(fine&&!reduce){
-    [].forEach.call(document.querySelectorAll('.ccard,.link-card.go'),function(c){
-      c.classList.add('tilt');
-      c.addEventListener('pointermove',function(e){
-        var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-        c.style.setProperty('--ry',(x*8).toFixed(2)+'deg'); c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');
-      });
-      c.addEventListener('pointerleave',function(){ c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
-    });
-  }
-
-  /* product cards: the front flips to the details; the bar above fills one slot per card flipped */
-  var cards=[].slice.call(document.querySelectorAll('.ccard'));
-  var slots=[].slice.call(document.querySelectorAll('.cc-slots i')), count=document.querySelector('.cc-count'), help=document.querySelector('.cc-help');
-  function collected(){
-    var n=document.querySelectorAll('.ccard[data-seen]').length;
-    slots.forEach(function(s,i){ s.classList.toggle('on',i<n); });
-    count.textContent='Collected '+n+'/'+cards.length;
-    if(n===cards.length){ help.textContent='Full set'; }
-  }
-  /* the cards are dealt in from the side the first time the section scrolls into view */
-  var hand=document.querySelector('.cards');
-  cards.forEach(function(c,i){ c.style.setProperty('--i',i); });
-  if(hand){ if(reduce||!('IntersectionObserver' in window)) hand.classList.add('dealt');
-    else { var dio=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ hand.classList.add('dealt'); dio.disconnect(); } },{threshold:.25}); dio.observe(hand); } }
-  cards.forEach(function(c){
-    var front=c.querySelector('.cc-front'), back=c.querySelector('.cc-back'), backBtn=c.querySelector('.cc-backbtn');
-    function flip(on){
-      c.classList.toggle('flipped',on); front.inert=on; back.inert=!on;
-      (on?backBtn:front).focus({preventScroll:true});
-      if(on){ c.setAttribute('data-seen',''); collected(); }
-    }
-    front.addEventListener('click',function(){flip(true)});
-    backBtn.addEventListener('click',function(){flip(false)});
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the shelf: the dots become whichever product is pointed at. Left alone, they go through the list */
+  var items=[].slice.call(document.querySelectorAll('.index li')), btn=document.querySelector('.play'), at=0, playing=!still;
+  var picture=Dots(document.querySelector('.shelf canvas'),function(W,H,t){
+    var u=Math.min(W,H)*.9, x=(W-u)/2, y=(H-u)/2, img=document.querySelector('.feature .dino-art');
+    function X(a){ return x+u*a; } function Y(a){ return y+u*a; }
+    var plan=[[0,.36],[.12,.4],[.28,.44],[.52,.3],[.72,.28]].map(function(b,i){ return [b[1],t.box(X(b[0]),Y(.1+i*.17),u*b[1],u*.13),i<2]; });
+    var candles=[]; [[.62,.8],[.5,.7],[.56,.72],[.4,.6],[.44,.58],[.26,.48],[.12,.32]].forEach(function(c,i){
+      var cx=.07+i*.143; candles.push([5,t.box(X(cx-.045),Y(c[0]),u*.09,u*(c[1]-c[0])),i%2===0],[1,t.line(X(cx),Y(c[0]-.08),X(cx),Y(c[1]+.08))]); });
+    var mail=[[6,t.box(X(.04),Y(.2),u*.92,u*.6)],[3,t.line(X(.04),Y(.2),X(.5),Y(.55)),1],[3,t.line(X(.96),Y(.2),X(.5),Y(.55)),1]];
+    var cols=[3,5,5,2], net=[], pos=cols.map(function(n,c){ return Array.apply(0,Array(n)).map(function(_,i){ return [X(.08+c*.28),Y(.5+(i-(n-1)/2)*.19)]; }); });
+    pos.forEach(function(c,i){ c.forEach(function(a){ net.push([3,t.disc(a[0],a[1],u*.05),1]); (pos[i+1]||[]).forEach(function(b){ net.push([.7,t.line(a[0],a[1],b[0],b[1])]); }); }); });
+    return [[[1,t.shape(function(g,w,h){ if(img.complete&&img.naturalWidth) g.drawImage(img,0,0,w,h); },x,y,u,u),1]],plan,t.team(W/2,H/2,Math.min(W*.42,u*.62),u*.42,u),candles,mail,net];
   });
+  function show(i){ at=i; items.forEach(function(l,j){ l.classList.toggle('on',i===j); }); picture(i); }
+  function play(on){ playing=on; btn.textContent=on?'Pause':'Play'; }
+  items.forEach(function(l,i){ ['pointerenter','focusin'].forEach(function(e){ l.addEventListener(e,function(){ play(false); show(i); }); }); });
+  btn.addEventListener('click',function(){ play(!playing); if(playing) show((at+1)%items.length); });
+  setInterval(function(){ if(playing&&!document.hidden&&scrollY<innerHeight*.4) show((at+1)%items.length); },3200);
+  play(playing); show(0);
 
   /* the agent run, played: steps run in turn and stop at each gate until the visitor approves or rejects */
-  var wf=document.querySelector('.mock.wf');
+  var wf=document.querySelector('.wf');
   if(wf){
     var rows=[].slice.call(wf.querySelectorAll('.wf-row')), sts=rows.map(function(r){return r.querySelector('.wf-st')});
     var finals=sts.map(function(x){return x.textContent}), names=rows.map(function(r){return r.querySelector('b').textContent});
-    var run=wf.querySelector('.wf-run'), live=wf.querySelector('.wf-live'), timer, tick, STEP=reduce?300:650, TEST=3;
+    var run=wf.querySelector('.wf-run'), live=wf.querySelector('.wf-live'), timer, tick, STEP=still?300:650, TEST=3;
     function set(i,state,text){ rows[i].classList.remove('queued','running'); if(state) rows[i].classList.add(state); sts[i].textContent=text; }
     function step(i,retried){
       if(i===rows.length){ run.disabled=false; run.textContent='Run again'; live.textContent='Shipped. The release is live.'; return; }
@@ -352,25 +258,15 @@ nav ul a.here{color:var(--ink);font-weight:500}
       });
     }
     run.addEventListener('click',function(){
-      clearTimeout(timer); clearInterval(tick); wf.classList.add('go');
+      clearTimeout(timer); clearInterval(tick);
       rows.forEach(function(r,i){ sts[i].classList.remove('ask'); set(i,'queued','queued'); });
       run.disabled=true; run.textContent='Running...'; step(0,false);
     });
   }
-  [].forEach.call(document.querySelectorAll('.mock'),function(mock){
-    if(reduce||!('IntersectionObserver' in window)) mock.classList.add('go');
-    else { var mo=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ mock.classList.add('go'); mo.disconnect(); } },{threshold:.4}); mo.observe(mock); } });
 })();
 </script>
 <script src="assets/contact.js" defer></script>
 <script src="assets/dino.js" defer></script>
 <script src="assets/surat-form.js" defer></script>
-<script type="module">
-/* the 3D podium in the hero loads after the page is idle; without WebGL the CSS shapes stay */
-if(!(navigator.connection&&navigator.connection.saveData)){
-  const go=()=>import('./assets/scene3d.js').catch(()=>{});
-  'requestIdleCallback' in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300);
-}
-</script>
 </body>
 </html>

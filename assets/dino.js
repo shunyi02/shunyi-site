@@ -1,11 +1,11 @@
 /* The footer dino: dribbles a ball along its track while the footer is on screen (CSS). Clicking it makes it
    run to the hoop at the right end and dunk, then rest there; clicking again sends it running back. So the
-   click still stops the moving dino, as before. Hovering it also pauses it (styles.css). */
+   click still stops the moving dino, as before. Hovering it also pauses it (site.css). */
 (function(){
   var dino=document.querySelector('.dino'), track=document.querySelector('.dino-track');
   if(!dino||!track) return;
   var ball=dino.querySelector('.ball'), net=track.querySelector('.hoop .net'), busy=false;
-  var RUN=4.5; // seconds for one length of the track, the dino-x keyframes in styles.css
+  var RUN=4.5; // seconds for one length of the track, the dino-x keyframes in site.css
   function hoopX(){ return track.clientWidth-70; } // must match the turn point in dino-x
 
   function rest(x){
