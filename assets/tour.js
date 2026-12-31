@@ -8,7 +8,7 @@
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ btn.remove(); big.remove(); return; }
   var blocks=[].slice.call(document.querySelectorAll('.reel,.part')), last=blocks[blocks.length-1];
   var jobs=[].slice.call(document.querySelectorAll('.jobs details')), ring=btn.querySelector('.ring');
-  var SCENE={work:17,awards:9,lobby:15,stamp:13,'':7};             /* seconds for each scene, by its data-clip */
+  var SCENE={work:16,awards:8,'lobby-walk':19,desk:20,'':10};             /* seconds for each scene, by its data-clip */
   var READ={work:4.5,hackathons:3.5,products:1.5,delivery:6};      /* seconds to stop at the top of a section */
   var PAN={hackathons:9,products:5,background:8};                  /* seconds to move one screen down in it */
   var on=false, again=false, raf=0, before=0, seg=null, todo=null, at=0, lock=null;
@@ -22,14 +22,14 @@
   function steps(el){
     var out=[], y=scrollY, a=top(el), b=end(el), id=el.id;
     if(el.classList.contains('reel')){
-      if(y<a-2) out.push({to:function(){ return top(el); },s:1.5*Math.min(1,(a-y)/innerHeight)+.1,how:ease});
+      if(y<a-2) out.push({to:function(){ return top(el); },s:2.6*Math.min(1,(a-y)/innerHeight)+.1,how:ease});
       out.push({to:function(){ return end(el); },s:SCENE[el.dataset.clip]*(b-Math.max(a,y))/Math.max(1,b-a),how:line});
       return out;
     }
     if(id==='background'){                                         /* the credits never stop: straight on to the next scene */
       var next=blocks[blocks.indexOf(el)+1]; return [{to:function(){ return top(next); },s:PAN[id]*(top(next)-y)/innerHeight,how:line}];
     }
-    if(y<a-2) out.push({to:function(){ return top(el); },s:1.6,how:ease});
+    if(y<a-2) out.push({to:function(){ return top(el); },s:2,how:ease});
     if(el===last) return out;
     if(id==='work'){
       jobs.slice(Math.max(0,jobs.findIndex(function(d){ return d.open; }))).forEach(function(d,i){

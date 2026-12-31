@@ -38,13 +38,14 @@ h1,h2{font-size:clamp(40px,5.4vw,88px);line-height:1;text-wrap:balance}
 .skip{position:fixed;left:16px;top:-60px;z-index:20;background:var(--fg);color:var(--bg);padding:10px 16px}
 .skip:focus{top:14px;outline:2px solid var(--bg);outline-offset:-5px}
 
-/* the film. Each .reel is --h screens tall and holds one full-screen stage while it is scrolled through */
+/* the film: one canvas behind the whole page. Each .reel is an empty stretch, --h screens tall, that runs a scene */
+#film{position:fixed;inset:0;z-index:-1;width:100%;height:100vh;height:100lvh}
 .reel{display:none}
 .js .reel{display:block;height:calc(var(--h)*100vh)}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.sub{position:absolute;inset-inline:0;width:fit-content;max-width:calc(100% - 32px);margin-inline:auto;text-align:center;padding:.12em .55em .2em;background:rgba(5,5,5,.66);font-weight:500;font-size:clamp(18px,2.3vw,34px);line-height:1.25;text-shadow:0 0 3px #000,0 1px 8px #000,0 0 22px #000;opacity:0;transition:opacity .35s}
+.stage{position:sticky;top:0;height:100vh;height:100svh}
+.sub{position:fixed;z-index:1;pointer-events:none;inset-inline:0;width:fit-content;max-width:calc(100% - 32px);margin-inline:auto;text-align:center;padding:.12em .55em .2em;background:rgba(5,5,5,.66);font-weight:500;font-size:clamp(18px,2.3vw,34px);line-height:1.25;text-shadow:0 0 3px #000,0 1px 8px #000,0 0 22px #000;opacity:0;transition:opacity .35s}
 .sub.on{opacity:1}
+.sub.big{background:none;font-size:clamp(34px,6.4vw,104px);font-weight:600;letter-spacing:-.045em;line-height:1;text-shadow:0 0 18px rgba(255,255,255,.35),0 2px 24px #000,0 0 50px #000}
 .go{position:absolute;left:50%;bottom:20px;width:48px;height:48px;margin-left:-24px;border:0;background:none;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
 .bigplay{position:absolute;left:50%;bottom:88px;width:76px;height:76px;margin-left:-38px;border:1.5px solid var(--fg);border-radius:50%;background:rgba(5,5,5,.55);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s,background .15s,color .15s}
 .bigplay .i{width:38px;height:38px}.bigplay:hover{background:var(--fg);color:var(--bg)}
@@ -56,8 +57,9 @@ h1,h2{font-size:clamp(40px,5.4vw,88px);line-height:1;text-wrap:balance}
 .intro{padding:120px var(--edge) 40px}.intro span{display:block;margin-top:24px;font-size:24px;line-height:1.35;letter-spacing:0;font-weight:400;max-width:28em}
 .js .intro{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 
-/* sections */
-.part{padding:clamp(72px,12vh,128px) var(--edge)}
+/* sections. On the home page they lie over the dimmed film, so quiet text is a little lighter there */
+.js{--dim:#BDBDBD;--rule:#5A5A5A}
+.part{position:relative;min-height:100vh;padding:clamp(72px,12vh,128px) var(--edge)}
 .part > h2{margin-bottom:clamp(36px,7vh,72px)}
 
 /* home, work: a closed row is light, the open one gains weight */
@@ -101,7 +103,7 @@ h1,h2{font-size:clamp(40px,5.4vw,88px);line-height:1;text-wrap:balance}
 .acts4 li{counter-increment:a}
 .acts4 li::before{content:counter(a);display:block;font-size:clamp(72px,8vw,128px);font-weight:100;line-height:.9;letter-spacing:-.05em}
 .acts4 h3{margin-top:22px;font-size:clamp(22px,1.9vw,28px);line-height:1.12}
-.acts4 p{margin-top:10px;color:#C8C8C8}
+.acts4 p{margin-top:10px;color:#D2D2D2}
 
 /* the credits: job on the right of its half, names on the left of theirs */
 .roll{padding-block:26vh}

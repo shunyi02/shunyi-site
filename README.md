@@ -15,7 +15,7 @@ assets/tour.js         The play button that walks through the whole page
 assets/film/           The pictures (WebP)
   hall-off, hall-on      The hall with the wall lamps, and lit by the screen
   proj-off, proj-0..9    The projector, one fifth of a turn of its reels
-  work/ awards/ lobby/ stamp/   Numbered frames, one folder for each scene
+  work/ awards/ lobby-walk/ desk/   Numbered frames, one folder for each scene
   poster-*.webp          The six product posters
   share.jpg              The picture shown when the site is shared as a link
 assets/icons.svg       All icons
@@ -28,14 +28,15 @@ vercel.json            Vercel settings (clean URLs, asset caching)
 
 ## Order of the home page
 
-| Scene | Text after it |
-|---|---|
-| Projector, hall, name, record cards | Work |
-| Two trophies | Hackathons |
-| Cinema lobby | Products |
-| Pages stamped "Approved" | How I work |
-| (none) | Skills and background, as end credits |
-| Back to the hall, "To be continued" | Contact |
+One picture stays behind the whole page. A scene's last frame stays, dark and out of focus, behind its text.
+
+| Scene | Text after it | How the next scene begins |
+|---|---|---|
+| Projector, hall, name, record cards | Work | The light goes out, a spotlight comes on |
+| Two trophies | Hackathons | The curtain behind them opens |
+| Cinema lobby | Products | Into The Agents poster, down to a page on its table |
+| Pages stamped "Approved" | How I work, then skills as end credits | Fades to black |
+| Credits on the screen, back to the seats, "To be continued" | Contact | |
 
 ## Run locally
 
@@ -55,5 +56,5 @@ Vercel deploys `main` by itself. Framework preset: **Other**, with no build comm
 - Words on the record cards, plaques, pages and posters are part of the pictures, so changing them means rendering again.
 - With "reduce motion" on, there is no opening or flicker and each scene is two still pictures.
 - Cuti and AI agent office are commented out in `products.html`.
-- `assets` is cached for a week. After changing a CSS or JS file, raise the `?v=` number on its link in each page.
+- `assets` is cached for a week. After changing a CSS or JS file, raise the `?v=` number on its link in each page. New frames need a new folder name, for the same reason.
 - The share picture and canonical links use `https://shunyi-site.vercel.app`. Change them if the site gets its own domain.
