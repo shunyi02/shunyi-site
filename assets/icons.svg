@@ -6,6 +6,8 @@
 <symbol id="open" viewBox="0 0 24 24"><path d="M7 17L17.5 6.5M9 6h9v9"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
 <symbol id="skip" viewBox="0 0 24 24"><path d="M6 5.5l10 6.5-10 6.5zM19 5.5v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.5 6.2v11.6L18 12z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M9 7v10M15 7v10" stroke-width="2.4"/></symbol>
 <symbol id="again" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H7.5M10 2.2L7 5l3 2.8"/></symbol>
 <symbol id="mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5m0-5l-5 5"/></symbol>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></symbol>

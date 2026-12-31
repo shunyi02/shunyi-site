@@ -11,6 +11,7 @@ products.html          Every product with its film poster
 404.html               Not-found page
 assets/site.css        Shared styles
 assets/cinema.js       The film: opening, hall, scenes, captions and projector sound
+assets/tour.js         The play button that walks through the whole page
 assets/film/           The pictures (WebP)
   hall-off, hall-on      The hall with the wall lamps, and lit by the screen
   proj-off, proj-0..9    The projector, one fifth of a turn of its reels
@@ -49,6 +50,7 @@ Vercel deploys `main` by itself. Framework preset: **Other**, with no build comm
 
 - Font: Outfit, from Google Fonts.
 - The opening plays once a visit and can be skipped. The projector sound is off until someone turns it on.
+- The play button's speeds and reading stops are the `SCENE`, `READ` and `PAN` lists at the top of `tour.js`.
 - To change a caption or a scene's length, edit `data-sub` or `--h` on its `.reel` in `index.html`. The settings are explained at the top of `cinema.js`.
 - Words on the record cards, plaques, pages and posters are part of the pictures, so changing them means rendering again.
 - With "reduce motion" on, there is no opening or flicker and each scene is two still pictures.

@@ -28,7 +28,13 @@ h1,h2{font-size:clamp(40px,5.4vw,88px);line-height:1;text-wrap:balance}
 .nav ul{display:flex;gap:clamp(14px,2.2vw,30px);font-size:16px;margin-right:10px}
 .nav ul a:hover,.nav ul a[aria-current]{text-decoration:underline}
 .nb{width:44px;height:44px;flex:none;border:0;background:none;display:grid;place-items:center}
-#snd[aria-pressed=false] .i:last-child,#snd[aria-pressed=true] .i:first-child,html:not(.opening) #skip .i:last-child,.opening #skip .i:first-child{display:none}
+#snd[aria-pressed=false] .i:last-child,#snd[aria-pressed=true] .i:first-child,html:not(.opening) #skip,.opening #tour{display:none}
+/* play the whole page (tour.js). The ring shows how far down the page is */
+#tour{position:relative}#tour .i{grid-area:1/1}
+#tour[data-is=play] .i:not(:nth-of-type(2)),#tour[data-is=pause] .i:not(:nth-of-type(3)),#tour[data-is=again] .i:not(:nth-of-type(4)){display:none}
+.rings{position:absolute;inset:2px;width:40px;height:40px;fill:none;stroke:#5a5a5a;stroke-width:1.6;rotate:-90deg}
+.ring{stroke:var(--fg);stroke-width:2.2;stroke-dasharray:100;stroke-dashoffset:100}
+.touring{overflow-anchor:none}
 .skip{position:fixed;left:16px;top:-60px;z-index:20;background:var(--fg);color:var(--bg);padding:10px 16px}
 .skip:focus{top:14px;outline:2px solid var(--bg);outline-offset:-5px}
 
@@ -40,7 +46,10 @@ h1,h2{font-size:clamp(40px,5.4vw,88px);line-height:1;text-wrap:balance}
 .sub{position:absolute;inset-inline:0;width:fit-content;max-width:calc(100% - 32px);margin-inline:auto;text-align:center;padding:.12em .55em .2em;background:rgba(5,5,5,.66);font-weight:500;font-size:clamp(18px,2.3vw,34px);line-height:1.25;text-shadow:0 0 3px #000,0 1px 8px #000,0 0 22px #000;opacity:0;transition:opacity .35s}
 .sub.on{opacity:1}
 .go{position:absolute;left:50%;bottom:20px;width:48px;height:48px;margin-left:-24px;border:0;background:none;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
-.ready:not(.opening):not(.moved) .go{opacity:1;pointer-events:auto}
+.bigplay{position:absolute;left:50%;bottom:88px;width:76px;height:76px;margin-left:-38px;border:1.5px solid var(--fg);border-radius:50%;background:rgba(5,5,5,.55);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s,background .15s,color .15s}
+.bigplay .i{width:38px;height:38px}.bigplay:hover{background:var(--fg);color:var(--bg)}
+.touring :is(.bigplay,.go){opacity:0!important;pointer-events:none!important}
+.ready:not(.opening):not(.moved) :is(.go,.bigplay){opacity:1;pointer-events:auto}
 .go .i{animation:nod 2s ease-in-out infinite}
 @keyframes nod{50%{transform:translateY(6px)}}
 /* the heading for search engines and screen readers; the film shows it on the screen */
@@ -182,7 +191,7 @@ footer p{margin-top:18px;max-width:84em}
 @media (max-width:760px){.nav .wide{display:none}}
 @media (max-width:640px){
   :root{--nav:60px}
-  .nav ul{font-size:15px;gap:12px;margin-right:2px}.nav{gap:0}.nav .nb{width:40px}
+  .nav ul{font-size:15px;gap:12px;margin-right:2px}.nav{gap:0}.nav .nb{width:40px}.nav .rings{inset:2px 0}
   .jobs summary{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:14px 0}
   .jobs .w{text-align:left;font-size:16px}.jobs .in p{font-size:18px}
   .hack .place,.hack li > div{grid-column:1/-1}.hack li > div{margin-top:16px}.hack .place:not(.long){font-size:13.4vw}

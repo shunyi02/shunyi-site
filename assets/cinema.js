@@ -146,8 +146,8 @@
   function size(r){ r.W=r.cv.clientWidth; r.H=r.cv.clientHeight; r.D=Math.min(1.5,devicePixelRatio||1); r.cv.width=r.W*r.D; r.cv.height=r.H*r.D; if(ready&&r.on) paint(r,performance.now()); }
 
   /* ---- the opening ---- */
-  function mark(on){ opening=on; root.classList.toggle('opening',on); $('skip').setAttribute('aria-label',on?'Skip the opening':'Play the opening again'); $('skip').title=on?'Skip':'Play again'; }
-  function finish(){ if(opening){ mark(false); wake(); } }
+  function mark(on){ opening=on; root.classList.toggle('opening',on); }
+  function finish(){ if(opening){ mark(false); wake(); dispatchEvent(new Event('filmready')); } }
   function begin(){
     if(!pOff){ pOff=pic('proj-off'); for(var i=0;i<NP;i++) proj.push(pic('proj-'+i)); }
     scrollTo({top:0,behavior:'instant'}); root.classList.remove('moved'); caption(first,'');
@@ -155,8 +155,8 @@
     var go=function(){ if(opening){ t0=performance.now(); wake(); } };
     Promise.race([Promise.all([pOff].concat(proj).map(function(i){ return i.decode().catch(function(){}); })),new Promise(function(r){ setTimeout(r,4000); })]).then(go);
   }
-  $('skip').addEventListener('click',function(){ if(opening) finish(); else if(!still) begin(); });
-  if(still) $('skip').remove();
+  $('skip').addEventListener('click',finish);
+  window.Film={begin:begin};                               /* for the play button (tour.js) */
   $('go').addEventListener('click',function(){ scrollTo({top:(first.el.offsetHeight-innerHeight)*.47,behavior:still?'auto':'smooth'}); });
   var ran=0;
   addEventListener('scroll',function(){ if(!ready) return; if(opening&&scrollY>8) finish(); var n=performance.now(); if(!opening&&n-ran>15){ ran=n; now(); } },{passive:true});
