@@ -1,47 +1,57 @@
 # Ng Shun Yi · Personal site
 
-Static personal website: experience, delivery approach, projects, products and contact.
-No build step, no dependencies. Plain HTML, CSS and JavaScript.
+A personal website told as an old black and white film: a projector starts, the hall goes dark, and scrolling runs
+the film. No build step and no dependencies. Plain HTML, CSS and JavaScript.
 
 ## Structure
 
 ```
-index.html             Home: schedule, story, delivery, work, hackathons, products, background, contact
-products.html          One product a screen
+index.html             Home: the film, with the readable text after each scene
+products.html          Every product with its film poster
 404.html               Not-found page
-assets/site.css        Shared styles, black and white
-assets/panels.js       Full-screen sections: how one slides over the next, and the menu colours
-assets/dots.js         Pictures made of dots (home story, products list, 404)
-assets/loader.js       Loading screen: dots gather into the page heading. Home shows it every time
-assets/play.js         The play/pause button that fills up until the next step
+assets/site.css        Shared styles
+assets/cinema.js       The film: opening, hall, scenes, captions and projector sound
+assets/film/           The pictures (WebP)
+  hall-off, hall-on      The hall with the wall lamps, and lit by the screen
+  proj-off, proj-0..9    The projector, one fifth of a turn of its reels
+  work/ awards/ lobby/ stamp/   Numbered frames, one folder for each scene
+  poster-*.webp          The six product posters
+  share.jpg              The picture shown when the site is shared as a link
+assets/icons.svg       All icons
 assets/contact.js      Email buttons (the address is never in the page)
 assets/dino.js         The footer dino
 assets/surat-form.js   Surat interest form (Tally)
-assets/berita-mark.svg Berita's logo, shown in grey by site.css
+tools/render/          The Blender (bpy) scripts that made the pictures (their paths point to /tmp). Not used by the site
 vercel.json            Vercel settings (clean URLs, asset caching)
 ```
 
-## Run locally
+## Order of the home page
 
-Open `index.html` in a browser, or serve the folder:
+| Scene | Text after it |
+|---|---|
+| Projector, hall, name, record cards | Work |
+| Two trophies | Hackathons |
+| Cinema lobby | Products |
+| Pages stamped "Approved" | How I work |
+| (none) | Skills and background, as end credits |
+| Back to the hall, "To be continued" | Contact |
+
+## Run locally
 
 ```bash
 python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-## Deploy to Vercel
-
-1. Push this folder to a new GitHub repository.
-2. In Vercel, choose **Add New → Project** and import the repository.
-3. Framework preset: **Other**. Leave the build command and output directory empty.
-4. Deploy. Add a custom domain later under **Settings → Domains**.
+Vercel deploys `main` by itself. Framework preset: **Other**, with no build command.
 
 ## Notes
 
-- Font: Outfit, from Google Fonts. Emphasis is weight, not colour.
-- Sections alternate black and white. To add one, put a `<i class="at" id="...">` marker before it and keep the order alternating.
-- The home schedule covers January 2024 to June 2027 (42 months). `--s` is a bar's start month, `--d` its length in months.
-- Cuti and AI agent office are commented out in `index.html` and `products.html`.
-- Animations respect the visitor's "reduce motion" setting.
-- Files in `assets` are cached for a week, so returning visitors keep the old copy. After changing one, raise the `?v=` number on its link in each page.
+- Font: Outfit, from Google Fonts.
+- The opening plays once a visit and can be skipped. The projector sound is off until someone turns it on.
+- To change a caption or a scene's length, edit `data-sub` or `--h` on its `.reel` in `index.html`. The settings are explained at the top of `cinema.js`.
+- Words on the record cards, plaques, pages and posters are part of the pictures, so changing them means rendering again.
+- With "reduce motion" on, there is no opening or flicker and each scene is two still pictures.
+- Cuti and AI agent office are commented out in `products.html`.
+- `assets` is cached for a week. After changing a CSS or JS file, raise the `?v=` number on its link in each page.
+- The share picture and canonical links use `https://shunyi-site.vercel.app`. Change them if the site gets its own domain.

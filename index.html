@@ -6,93 +6,51 @@
 <title>Ng Shun Yi · Digital Systems Engineer</title>
 <meta name="description" content="Ng Shun Yi, Digital Systems Engineer in Singapore. I plan, build and deliver digital systems and AI products.">
 <meta name="author" content="Ng Shun Yi">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://shunyi-site.vercel.app/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://shunyi-site.vercel.app/">
 <meta property="og:title" content="Ng Shun Yi · Digital Systems Engineer">
 <meta property="og:description" content="Ng Shun Yi, Digital Systems Engineer in Singapore. I plan, build and deliver digital systems and AI products.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://shunyi-site.vercel.app/assets/film/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An old cinema with the name Ng Shun Yi on the screen">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=2">
-<!-- the loading screen: every time this page opens, from the top; not with "reduce motion" or a link to one section -->
-<script>try{sessionStorage.seen=1}catch(e){}
-if((!location.hash||location.hash==='#top')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loading')</script>
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="preload" as="image" href="assets/film/hall-on.webp">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="load" aria-hidden="true"><canvas></canvas></div>
-<a class="skip" href="#delivery">Skip the schedule</a>
+<a class="skip" href="#work">Skip the film</a>
 <nav class="nav" aria-label="Main">
   <a class="me" href="#top">Shun Yi</a>
   <ul>
-    <li class="wide"><a href="#delivery">Delivery</a></li>
     <li><a href="#work">Work</a></li>
     <li class="wide"><a href="#hackathons">Hackathons</a></li>
     <li><a href="#products">Products</a></li>
+    <li class="wide"><a href="#delivery">How I work</a></li>
     <li class="wide"><a href="#background">Background</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <button class="nb" id="snd" type="button" aria-label="Projector sound" aria-pressed="false" title="Sound off"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mute"/></svg><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sound"/></svg></button>
+  <button class="nb" id="skip" type="button" aria-label="Play the opening again" title="Play again"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#again"/></svg><svg class="i" aria-hidden="true"><use href="assets/icons.svg#skip"/></svg></button>
 </nav>
 
-<main>
-<i class="at" id="top"></i>
-<section class="panel" data-p="top">
-  <h1 class="name"><span>NG</span> <span>SHUN YI</span></h1>
-  <div class="brief">
-    <p class="lede">Digital Systems Engineer in Singapore. I plan, build and deliver digital systems and AI products, from first scope to go-live.</p>
-    <div class="now" aria-live="polite"><h3></h3><p class="m"></p><p class="d"></p></div>
-  </div>
-  <div class="chart"><button class="play" type="button"><i class="ico" aria-hidden="true"></i><span class="lbl">Pause</span><i class="fill" aria-hidden="true"></i></button><div class="pan" role="group" aria-label="Career schedule, 2024 to 2027. Choose a bar to read about it.">
-    <div class="gantt">
-      <div class="years" aria-hidden="true"><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
-      <div class="lane work"><b>Work</b>
-        <button class="bar" style="--s:5;--d:5" data-m="Onnet Consulting, Penang. Jun to Oct 2024" data-d="Started in software development, building modules in Python." data-t="Software Developer Intern">Onnet, intern</button>
-        <button class="bar" style="--s:10;--d:12" data-m="Onnet Consulting, Malaysia. Nov 2024 to Oct 2025" data-d="Built business software for different industries, and a RAG support chatbot." data-t="Software Developer">Onnet</button>
-        <button class="bar" style="--s:23;--d:8.5" data-m="Plover Trip, Singapore. Dec 2025 to Aug 2026" data-d="Product specialist on the company's travel SaaS platform, across Asia-Pacific." data-t="Product Specialist, SaaS Solutions">Plover Trip</button>
-        <button class="bar open" style="--s:31.5;--d:10.5" data-m="Acclaim Systems, Singapore. Aug 2026 to now" data-d="Planning and delivering digital systems, from requirements to rollout." data-t="Digital Systems Engineer" aria-pressed="true">Acclaim</button>
-      </div>
-      <div class="lane"><b>Products</b>
-        <button class="bar" style="--s:0;--d:6" data-m="Final year project, UTAR. 2024" data-d="A web app that forecasts Malaysian share prices with a neural network." data-t="Malaysia stock advisory tool">Stock advisory tool</button>
-        <button class="bar" style="--s:24;--d:12" data-m="Personal products. 2026" data-d="Berita, Surat, a stock digest, a trading bot and an AI agent workflow." data-t="Five products of my own">Berita, Surat and three more</button>
-      </div>
-      <div class="lane"><b>Hackathons</b>
-        <button class="bar ms" style="--s:6" data-m="BRIDGE3 Hackathon, Malaysia Blockchain Week 2024" data-d="Fund management on blockchain, with wallets and token transactions on MasChain." data-t="2nd Runner Up">BRIDGE3, 2nd Runner Up</button>
-        <button class="bar ms" style="--s:18" data-m="Alibaba Cloud Malaysia AI Hackathon 2025" data-d="POPWARUNG, inventory and sales forecasting for small shops." data-t="Top 13 Finalist">Alibaba Cloud, Top 13</button>
-      </div>
-      <div class="lane"><b>Study</b>
-        <button class="bar" style="--s:0;--d:6" data-m="Universiti Tunku Abdul Rahman (UTAR). 2021 to 2024" data-d="Information Systems Engineering, with honours." data-t="Bachelor of Information Systems">UTAR degree</button>
-      </div>
-      <div class="today" aria-hidden="true"><span>Today</span></div>
-    </div></div>
-  </div>
-</section>
+<main id="top">
+<!-- Each .reel is one filmed scene that runs as the page scrolls (assets/cinema.js says what the settings mean).
+     The readable version always follows it as normal text. -->
+<h1 class="intro">Ng Shun Yi <span>Digital Systems Engineer in Singapore. I plan, build and deliver digital systems and AI products, from first scope to go-live.</span></h1>
+<div class="reel" style="--h:6.1" data-clip="work" data-frames="72" data-title="NG SHUN YI" data-sub="0-.3:Every project starts scattered.|.8-1:I map how it fits together." data-role="Digital Systems Engineer, Singapore" data-hall="in"><div class="stage">
+  <canvas role="img" aria-label="An old black and white cinema. The screen shows the name Ng Shun Yi, then a pile of record cards that sorts itself into three neat stacks: Acclaim Systems, Plover Trip and Onnet Consulting."></canvas><p class="sub" aria-hidden="true"></p>
+  <button class="go" id="go" type="button" aria-label="Go into the film"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#down"/></svg></button>
+</div></div>
 
-<i class="at" id="story"></i>
-<section class="panel story" data-p="story" aria-label="How I work">
-  <canvas aria-hidden="true"></canvas>
-  <div class="lines">
-    <p>Every project starts scattered.</p>
-    <p>I map how it fits together.</p>
-    <p><span>AI agents build.</span> <span>A person approves.</span></p>
-    <p>It all runs on one schedule.</p>
-  </div>
-</section>
-<div class="run" aria-hidden="true"></div>
-
-<i class="at" id="delivery"></i>
-<section class="panel light" data-p="delivery">
-  <h2>Four phases from scope to go-live</h2>
-  <ol class="fall">
-    <li style="--c:1"><h3>Plan</h3><p>Scope, timeline, milestones and who signs off, on one Gantt schedule the whole team works from.</p></li>
-    <li style="--c:3"><h3>Requirements and design</h3><p>I map how the business runs today, find the gaps, then design the data model that closes them.</p></li>
-    <li style="--c:5"><h3>Build and test</h3><p>Modules are built against a tracker. Users run real cases in UAT before anything goes live.</p></li>
-    <li style="--c:7"><h3>Go-live and adoption</h3><p>Cutover runs to a plan, every team gets trained, and support continues after launch.</p></li>
-  </ol>
-</section>
-
-<i class="at" id="work"></i>
-<section class="panel" data-p="work">
+<section class="part" id="work">
   <h2>Where I’ve worked</h2>
   <div class="jobs">
     <details name="job" open><summary><h3>Acclaim Systems</h3><span class="w">Digital Systems Engineer<span>Aug 2026 to now</span></span></summary>
@@ -107,44 +65,56 @@ if((!location.hash||location.hash==='#top')&&!matchMedia('(prefers-reduced-motio
   </div>
 </section>
 
-<i class="at" id="hackathons"></i>
-<section class="panel light" data-p="hackathons">
+<div class="reel" style="--h:3.4" data-clip="awards" data-frames="48" data-title="Hackathons" data-sub=""><div class="stage">
+  <canvas role="img" aria-label="Two trophies on stands in front of a curtain. A spotlight finds the first, 2nd Runner Up, then the second, Top 13 Finalist."></canvas><p class="sub" aria-hidden="true"></p>
+</div></div>
+
+<section class="part" id="hackathons">
   <h2>Hackathons</h2>
   <ul class="hack">
     <li><p class="place">2nd Runner Up</p><div><h3>Blockchain fund management</h3><p class="e">BRIDGE3 Hackathon, Malaysia Blockchain Week 2024</p>
       <p class="t">A fund management system with user wallets, and every fund and token transaction recorded on the MasChain network.</p>
-      <p class="s"><span>Blockchain, Flask, MongoDB</span><a href="https://github.com/shunyi02/Roti-Canai-2.0" target="_blank" rel="noopener">Code on GitHub</a></p></div></li>
+      <p class="s"><span>Blockchain, Flask, MongoDB</span><a class="nb" href="https://github.com/shunyi02/Roti-Canai-2.0" target="_blank" rel="noopener" aria-label="Code on GitHub: blockchain fund management" title="Code on GitHub"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#git"/></svg></a></p></div></li>
     <li><p class="place">Top 13</p><div><h3>POPWARUNG</h3><p class="e">Alibaba Cloud Malaysia AI Hackathon 2025</p>
       <p class="t">Inventory and sales forecasting for small retail shops. An LSTM model predicts demand, with an AI assistant on Alibaba Cloud DashScope.</p>
-      <p class="s"><span>LSTM, FastAPI, React, Alibaba Cloud</span><a href="https://github.com/shunyi02/POPWARUNG" target="_blank" rel="noopener">Code on GitHub</a></p></div></li>
+      <p class="s"><span>LSTM, FastAPI, React, Alibaba Cloud</span><a class="nb" href="https://github.com/shunyi02/POPWARUNG" target="_blank" rel="noopener" aria-label="Code on GitHub: POPWARUNG" title="Code on GitHub"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#git"/></svg></a></p></div></li>
   </ul>
 </section>
 
-<i class="at" id="products"></i>
-<section class="panel" data-p="products">
-  <div class="head"><h2>Six products of my own</h2><a href="products.html">See all products in detail</a></div>
-  <div class="prod">
-    <article class="tile berita"><h3>Berita</h3><p>The news behind the stocks you follow, explained in two minutes each morning.</p>
-      <img class="dino-art" src="assets/berita-mark.svg" alt="" width="330" height="330"><a href="https://berita-daily.vercel.app/" target="_blank" rel="noopener">Open Berita</a></article>
-    <article class="tile surat"><div><h3>Surat</h3><p>A project management tool shaped by how I deliver projects.</p><a href="products.html#surat">See Surat</a></div>
-      <div class="plan" aria-hidden="true"><span class="done" style="--x:0%;--w:44%">Plan</span><span class="done" style="--x:12%;--w:52%">Requirements</span><span style="--x:28%;--w:54%">Design, build</span><span style="--x:58%;--w:30%">Test</span><span style="--x:70%;--w:30%">Deploy</span></div></article>
-  </div>
-  <ul class="more">
-    <li><h3>AI agent delivery workflow</h3><p>Agents plan, build and test. I approve at every gate.</p></li>
-    <li><h3>AI day-trading bot</h3><p>A local model picks entries in a simulated account.</p></li>
-    <li><h3>Daily stock digest</h3><p>US, MY and SG markets in one morning email.</p></li>
-    <!-- hidden for now: Cuti and AI agent office (uncomment to show again)
-    <li><h3>Cuti</h3><p>Shared itinerary and expenses for group trips. In progress.</p></li>
-    <li><h3>AI agent office</h3><p>Role-based agents at work in a 3D office. In progress.</p></li>
-    -->
-    <li><h3>Stock advisory tool</h3><p>Neural-network forecasts for Malaysian shares.</p></li>
+<div class="reel" style="--h:4.6" data-clip="lobby" data-frames="72" data-title="Now showing" data-sub=".02-.2:Six products of my own.|.86-1:Pick a poster."><div class="stage">
+  <canvas role="img" aria-label="A walk along a cinema lobby wall, past six framed film posters, one for each product."></canvas><p class="sub" aria-hidden="true"></p>
+</div></div>
+
+<section class="part" id="products">
+  <h2>Six products of my own</h2>
+  <ul class="wall">
+    <li><a href="products.html#berita"><img src="assets/film/poster-berita.webp" width="800" height="1200" alt="" loading="lazy"><h3>Berita</h3><p>The news behind the stocks you follow, explained in two minutes each morning.</p></a></li>
+    <li><a href="products.html#surat"><img src="assets/film/poster-surat.webp" width="800" height="1200" alt="" loading="lazy"><h3>Surat</h3><p>A project management tool shaped by how I deliver projects.</p></a></li>
+    <li><a href="products.html#agents"><img src="assets/film/poster-agents.webp" width="800" height="1200" alt="" loading="lazy"><h3>AI agent delivery workflow</h3><p>Agents plan, build and test. I approve at every gate.</p></a></li>
+    <li><a href="products.html#trading"><img src="assets/film/poster-trading.webp" width="800" height="1200" alt="" loading="lazy"><h3>AI day-trading bot</h3><p>A local model picks entries in a simulated account.</p></a></li>
+    <li><a href="products.html#digest"><img src="assets/film/poster-digest.webp" width="800" height="1200" alt="" loading="lazy"><h3>Daily stock digest</h3><p>US, MY and SG markets in one morning email.</p></a></li>
+    <li><a href="products.html#advisory"><img src="assets/film/poster-advisory.webp" width="800" height="1200" alt="" loading="lazy"><h3>Stock advisory tool</h3><p>Neural-network forecasts for Malaysian shares.</p></a></li>
   </ul>
 </section>
 
-<i class="at" id="background"></i>
-<section class="panel light" data-p="background">
+<div class="reel" style="--h:4.2" data-clip="stamp" data-frames="64" data-title="How I work" data-sub=".02-.2:AI agents build.|.84-1:A person approves."><div class="stage">
+  <canvas role="img" aria-label="Four pages on a desk: plan, requirements and design, build and test, go-live and adoption. A rubber stamp marks each one Approved."></canvas><p class="sub" aria-hidden="true"></p>
+</div></div>
+
+<section class="part" id="delivery">
+  <h2>From scope to go-live</h2>
+  <ol class="acts4">
+    <li><h3>Plan</h3><p>Scope, timeline, milestones and who signs off, on one schedule the whole team works from.</p></li>
+    <li><h3>Requirements and design</h3><p>I map how the business runs today, find the gaps, then design the data model that closes them.</p></li>
+    <li><h3>Build and test</h3><p>Modules are built against a tracker. Users run real cases in UAT before anything goes live.</p></li>
+    <li><h3>Go-live and adoption</h3><p>Cutover runs to a plan, every team gets trained, and support continues after launch.</p></li>
+  </ol>
+</section>
+
+<!-- skills and background, set like the credits that roll at the end of a film -->
+<section class="part roll" id="background">
   <h2>Skills and background</h2>
-  <dl class="sheet">
+  <dl class="credits">
     <div><dt>AI</dt><dd>AI automation, RAG, machine learning, data mining and analysis</dd></div>
     <div><dt>Development</dt><dd>Python, PostgreSQL, Git, API integration, solution design, software testing</dd></div>
     <div><dt>Project management</dt><dd>Planning, Gantt scheduling, scope, stakeholders, requirements, UAT and user training</dd></div>
@@ -156,17 +126,20 @@ if((!location.hash||location.hash==='#top')&&!matchMedia('(prefers-reduced-motio
   </dl>
 </section>
 
-<i class="at" id="contact"></i>
-<section class="panel" data-p="contact">
-  <h2 class="big"><span>Write</span> <span>to me</span></h2>
+<div class="reel" style="--h:2.6" data-clip="" data-frames="0" data-title="To be continued" data-sub="" data-hall="out"><div class="stage">
+  <canvas role="img" aria-label="The view moves back from the screen to the seats. The wall lamps come up and the screen says: To be continued."></canvas><p class="sub" aria-hidden="true"></p>
+</div></div>
+
+<section class="part contact" id="contact">
+  <h2>Write to me</h2>
   <p class="say">I’m open to conversations about AI, automation and digital products. Email or LinkedIn reaches me quickest.</p>
   <div class="link-card">
     <div class="acts">
       <!-- the address is kept reversed in two parts and joined only on click (assets/contact.js) -->
-      <button class="btn main mail" type="button" data-a="20iynuhsn" data-b="moc.liamg">Send email</button>
-      <button class="btn copy" type="button" data-a="20iynuhsn" data-b="moc.liamg">Copy address</button>
-      <a class="btn" href="https://www.linkedin.com/in/shun-yi-ng/" target="_blank" rel="noopener">Open LinkedIn</a>
-      <a class="btn" href="https://github.com/shunyi02" target="_blank" rel="noopener">Open GitHub</a>
+      <button class="ib main mail" type="button" data-a="20iynuhsn" data-b="moc.liamg" aria-label="Send email" title="Send email"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg></button>
+      <button class="ib copy" type="button" data-a="20iynuhsn" data-b="moc.liamg" aria-label="Copy email address" title="Copy email address"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg></button>
+      <a class="ib" href="https://www.linkedin.com/in/shun-yi-ng/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#in"/></svg></a>
+      <a class="ib" href="https://github.com/shunyi02" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#git"/></svg></a>
     </div>
     <p class="v" aria-live="polite"></p>
   </div>
@@ -193,61 +166,8 @@ if((!location.hash||location.hash==='#top')&&!matchMedia('(prefers-reduced-motio
 </section>
 </main>
 
-<script src="assets/panels.js"></script>
-<script src="assets/play.js"></script>
-<script src="assets/dots.js"></script>
-<script src="assets/loader.js?v=2"></script>
-<script>
-(function(){
-  /* the schedule: the chosen bar fills the panel above it */
-  var bars=[].slice.call(document.querySelectorAll('.bar')), now=document.querySelector('.now'), pan=document.querySelector('.pan');
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(b,first){
-    var half=pan.clientWidth/2, lab=b.parentNode.offsetLeft;
-    pan.scrollTo({left:b.offsetLeft+lab+b.offsetWidth/2-half-lab/2,behavior:first||still?'instant':'smooth'});
-    bars.forEach(function(x){ x.setAttribute('aria-pressed',x===b); });
-    now.children[0].textContent=b.dataset.t; now.children[1].textContent=b.dataset.m; now.children[2].textContent=b.dataset.d;
-    if(!first&&!still) now.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});
-  }
-  /* the schedule plays in date order. It waits while a bar is pointed at or focused, or the section is off
-     screen, and stops for good once the visitor picks a bar, swipes or presses Pause */
-  var order=bars.slice().sort(function(a,b){ return a.style.getPropertyValue('--s')-b.style.getPropertyValue('--s'); });
-  var stop=Autoplay(document.querySelector('.play'),3500,function(){ return scrollY>innerHeight*.4||pan.querySelector('.bar:hover,.bar:focus-visible'); },step,
-    function(on){ now.setAttribute('aria-live',on?'off':'polite'); });
-  bars.forEach(function(b){ b.addEventListener('click',function(){ stop(); show(b); }); });
-  pan.addEventListener('touchstart',stop,{passive:true});
-  pan.addEventListener('wheel',function(e){ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) stop(); },{passive:true});
-  function step(){ show(order[(order.indexOf(document.querySelector('.bar[aria-pressed=true]'))+1)%order.length]); }
-  show(document.querySelector('.bar[aria-pressed=true]'),true);
-  var d=new Date(), t=(d.getFullYear()-2024)*12+d.getMonth()+d.getDate()/31;
-  var g=document.querySelector('.gantt');
-  g.style.setProperty('--t',Math.min(42,t)); /* shortcut: the axis ends June 2027, extend it before then */
-
-
-  /* the story: one picture for each line, chosen by how far the section has been scrolled */
-  var run=document.querySelector('.run'), mark=document.getElementById('story'), lines=[].slice.call(document.querySelectorAll('.lines p')), beat=-1;
-  var picture=Dots(document.querySelector('.story canvas'),function(W,H,t){
-    var L=lines[0].parentNode, edge=L.offsetLeft, top=L.offsetTop+L.offsetHeight+28, w=W-2*edge, h=H-top-48, u=Math.min(w,h);
-    function X(a){ return edge+w*a; } function Y(a){ return top+h*a; }
-    var nodes=[[.07,.28],[.25,.82],[.34,.14],[.68,.88],[.73,.16],[.93,.6]], links=[[0,2],[2,4],[1,3],[4,5]];
-    var map=[[9,t.disc(X(.5),Y(.5),u*.15),1]];
-    nodes.forEach(function(a){ map.push([4,t.disc(X(a[0]),Y(a[1]),u*.08)],[2.4,t.line(X(.5),Y(.5),X(a[0]),Y(a[1]))]); });
-    links.forEach(function(l){ var a=nodes[l[0]], b=nodes[l[1]]; map.push([1.4,t.line(X(a[0]),Y(a[1]),X(b[0]),Y(b[1]))]); });
-    /* the last picture is measured from the real bars of the next section */
-    var next=document.querySelector('[data-p=delivery]').getBoundingClientRect();
-    var bars4=[].map.call(document.querySelectorAll('.fall li'),function(l){ var b=l.getBoundingClientRect(); return [1,t.box(b.left-next.left,b.top-next.top,b.width,b.height),1]; });
-    return [[[1,function(){ return [t.R(-20,W+20),t.R(-20,H+20)]; }]],map,t.team(X(.5),Y(.5),Math.min(w*.42,h*.95),h*.41,u),bars4];
-  });
-  function tell(){
-    var y=-mark.getBoundingClientRect().top, b=y<-innerHeight*.55?-1:Math.max(0,Math.min(3,Math.floor(y/(run.offsetHeight/4))));
-    if(b===beat) return; beat=b;
-    lines.forEach(function(l,i){ l.classList.toggle('on',i===b); l.classList.toggle('past',i<b); });
-    if(b>=0) picture(b);
-  }
-  if(!still){ addEventListener('scroll',tell,{passive:true}); tell(); }
-})();
-</script>
-<script src="assets/contact.js" defer></script>
+<script src="assets/cinema.js"></script>
+<script src="assets/contact.js?v=2" defer></script>
 <script src="assets/dino.js" defer></script>
 </body>
 </html>
